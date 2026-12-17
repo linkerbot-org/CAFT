@@ -29,6 +29,29 @@
     if (event.key === "Escape") closeNav();
   });
 
+  const heroVideo = document.querySelector("[data-hero-video]");
+  const videoPlay = document.querySelector("[data-video-play]");
+
+  videoPlay?.addEventListener("click", async () => {
+    if (!(heroVideo instanceof HTMLVideoElement)) return;
+    videoPlay.hidden = true;
+    try {
+      await heroVideo.play();
+    } catch {
+      videoPlay.hidden = false;
+    }
+  });
+
+  heroVideo?.addEventListener("play", () => {
+    if (videoPlay) videoPlay.hidden = true;
+  });
+
+  heroVideo?.addEventListener("ended", () => {
+    if (!(heroVideo instanceof HTMLVideoElement)) return;
+    heroVideo.currentTime = 0;
+    if (videoPlay) videoPlay.hidden = false;
+  });
+
   const sectionLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
   const sections = sectionLinks
     .map((link) => document.querySelector(link.getAttribute("href")))

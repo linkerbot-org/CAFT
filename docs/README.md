@@ -1,0 +1,42 @@
+# CAFT Project Page
+
+Static project page for:
+
+https://yangyan010119.github.io/CAFT/
+
+## Preview
+
+Serve the directory locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/`.
+
+## Deploy to GitHub Pages
+
+1. Copy the contents of this directory into `docs/` in `yangyan010119/CAFT`.
+2. In GitHub repository settings, open **Pages**.
+3. Set **Source** to **Deploy from a branch**.
+4. Select branch `main` and folder `/docs`.
+
+The site has no build step and no external runtime dependencies.
+
+## Project video
+
+The homepage video is stored in:
+
+```text
+static/media/caft-intro-web.mp4
+static/media/caft-intro-poster.webp
+```
+
+The MP4 is loaded with `preload="metadata"`, while the poster is preloaded for
+the hero section.
+
+## Assets to replace after release
+
+- Add the arXiv link to the Hero, navigation, and BibTeX entry.
+- Add the model or weight link when the release URL is available.
+- Update the BibTeX entry with the arXiv identifier.

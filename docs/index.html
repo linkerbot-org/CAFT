@@ -14,7 +14,11 @@
       content="Contact-anchored force over time: one shared tactile encoder for heterogeneous sensors and robot policies."
     >
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://linkerbot-org.github.io/CAFT/static/media/caft-intro-poster.webp">
+    <meta property="og:url" content="https://yangyan010119.github.io/CAFT/">
+    <meta property="og:image" content="https://yangyan010119.github.io/CAFT/static/media/caft-intro-poster.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://yangyan010119.github.io/CAFT/static/media/caft-intro-poster.webp">
+    <link rel="canonical" href="https://yangyan010119.github.io/CAFT/">
     <title>CAFT | Unified Tactile Encoding with Contact-Anchored Force over Time</title>
     <link rel="preload" as="image" href="static/media/caft-intro-poster.webp">
     <link rel="stylesheet" href="static/css/site.css">
@@ -44,10 +48,11 @@
 
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
           <a href="#project-video">Video</a>
+          <a href="#overview">Overview</a>
           <a href="#method">Method</a>
           <a href="#results">Results</a>
           <a href="#citation">BibTeX</a>
-          <a class="nav-github" href="https://github.com/linkerbot-org/CAFT" target="_blank" rel="noopener noreferrer">
+          <a class="nav-github" href="https://github.com/yangyan010119/CAFT" target="_blank" rel="noopener noreferrer">
             GitHub <span aria-hidden="true">↗</span>
           </a>
         </nav>
@@ -60,12 +65,7 @@
         <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
         <div class="container hero-stack">
           <div class="hero-copy">
-            <div class="eyebrow">
-              <span class="eyebrow-dot"></span>
-              Research project · Robotic tactile representation
-            </div>
             <h1>
-              <span class="hero-project">CAFT</span>
               Unified Tactile Encoding with Contact-Anchored Force over Time
             </h1>
             <p class="hero-tagline">
@@ -73,34 +73,42 @@
             </p>
 
             <div class="authors" role="group" aria-label="Authors">
-              <span>Yan Yang<sup>1</sup></span>
-              <span>Tongyu Wei<sup>1</sup></span>
+              <span>Yan Yang<sup>1,*</sup></span>
+              <span>Tongyu Wei<sup>1,*</sup></span>
               <span>Siyuan Zhang<sup>1</sup></span>
-              <span>Xuetao Xing<sup>1</sup></span>
+              <span>Xuetao Xing<sup>1,†</sup></span>
               <span>Huaxia Xia<sup>1</sup></span>
             </div>
             <div class="affiliation">
-              <sup>1</sup> Linkerbot (Beijing) Technology Co., Ltd. ·
-              <a href="https://linkerbot.cn" target="_blank" rel="noopener noreferrer">linkerbot.cn</a>
+              <span>
+                <sup>1</sup> Linkerbot (Beijing) Technology Co., Ltd. ·
+                <a href="https://linkerbot.cn" target="_blank" rel="noopener noreferrer">linkerbot.cn</a>
+              </span>
+              <span class="author-note-separator" aria-hidden="true">·</span>
+              <span><sup>*</sup>Equal contribution</span>
+              <span class="author-note-separator" aria-hidden="true">·</span>
+              <span><sup>†</sup>Corresponding author: <a href="mailto:xuetao@linkerbot.cn">xuetao@linkerbot.cn</a></span>
             </div>
 
             <div class="hero-actions" role="group" aria-label="Project resources">
-              <a class="button button-primary" href="#project-video">Watch overview</a>
-              <a class="button button-secondary" href="#results">Explore results</a>
+              <a class="button button-primary" href="#overview">Overview</a>
               <a
                 class="button button-secondary"
-                href="https://github.com/linkerbot-org/CAFT"
+                href="https://github.com/yangyan010119/CAFT"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub repository <span aria-hidden="true">↗</span>
+                Code <span aria-hidden="true">↗</span>
               </a>
+              <a class="button button-quiet" href="#citation">BibTeX</a>
+              <!-- Add a Paper button here when the arXiv identifier is assigned. -->
             </div>
           </div>
 
           <figure class="hero-video" id="project-video">
             <div class="hero-video-frame">
               <video
+                data-hero-video
                 controls
                 playsinline
                 preload="metadata"
@@ -111,12 +119,54 @@
                 Your browser does not support HTML video.
                 <a href="static/media/caft-intro-web.mp4">Download the CAFT overview video.</a>
               </video>
+              <button class="video-play" type="button" data-video-play aria-label="Play the CAFT project overview video">
+                <span class="video-play-icon" aria-hidden="true"></span>
+                <span>Watch 29.5 s overview</span>
+              </button>
             </div>
             <figcaption class="hero-video-meta">
               <span><strong>Project overview</strong> · 29.5 s · subtitles included</span>
               <a href="static/media/caft-intro-web.mp4" download>Download video</a>
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section class="section overview-section" id="overview">
+        <div class="container overview-grid">
+          <div class="overview-copy">
+            <span class="section-kicker">Overview</span>
+            <h2>From heterogeneous tactile signals to one shared representation</h2>
+            <p>
+              Different tactile sensors expose incompatible observations. CAFT maps them to calibrated forces anchored
+              at 3D sensing sites, preserves unavailable components with explicit masks, and encodes a causal contact
+              history with one sensor-agnostic Transformer.
+            </p>
+          </div>
+
+          <div class="contribution-list" aria-label="Main contributions">
+            <article>
+              <span>01</span>
+              <div>
+                <h3>Unified force interface</h3>
+                <p>Forces, 3D positions, and availability masks place O6, G20, and UniVTAC on one shared input interface.</p>
+              </div>
+            </article>
+            <article>
+              <span>02</span>
+              <div>
+                <h3>One shared encoder</h3>
+                <p>A single spatiotemporal encoder turns contact history into reusable tactile tokens without sensor IDs.</p>
+              </div>
+            </article>
+            <article>
+              <span>03</span>
+              <div>
+                <h3>Cross-policy transfer</h3>
+                <p>The same tokens support FTP-1 and ACT across six UniVTAC tasks and physical O6 trials.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -158,7 +208,7 @@
             <article class="method-step">
               <span class="step-number">03</span>
               <h3>Encode history</h3>
-              <p>Fourier features feed a shared spatial CNN, followed by a two-layer, eight-head causal Transformer.</p>
+              <p>Fourier features feed a shared spatial CNN, followed by a causal Transformer over contact history.</p>
               <code>nine-frame causal window</code>
             </article>
             <article class="method-step">
@@ -171,9 +221,9 @@
         </div>
       </section>
 
-      <section class="section section-dark" id="results">
+      <section class="section section-tint" id="results">
         <div class="container">
-          <div class="section-heading section-heading-light">
+          <div class="section-heading">
             <h2>Results across simulation and physical O6 trials</h2>
             <p>
               Select an evaluation view. All numbers are from the current manuscript; real-world results use
@@ -302,11 +352,10 @@
               </div>
 
               <div class="task-chart" role="group" aria-label="Real-world O6 task success rates">
-                <div class="task-row"><span class="task-name">Blind Grasp</span><div class="bar-pair"><div class="bar-line" style="--value: 70"><span>70</span><i></i></div><div class="bar-line caft" style="--value: 70"><span>70</span><i></i></div></div></div>
                 <div class="task-row"><span class="task-name">Pour Water</span><div class="bar-pair"><div class="bar-line" style="--value: 40"><span>40</span><i></i></div><div class="bar-line caft" style="--value: 50"><span>50</span><i></i></div></div></div>
                 <div class="task-row"><span class="task-name">Lift Bottle</span><div class="bar-pair"><div class="bar-line" style="--value: 5"><span>5</span><i></i></div><div class="bar-line caft" style="--value: 40"><span>40</span><i></i></div></div></div>
               </div>
-              <p class="result-note">Exploratory evaluation: 20 physical trials per task-policy pair. Blind Grasp is a compatibility check; the sample size does not establish equivalence.</p>
+              <p class="result-note">Exploratory evaluation: 20 physical trials per task-policy pair. Blind Grasp is reported as a qualitative compatibility check rather than a success-rate comparison.</p>
             </article>
 
             <article class="result-panel" id="result-probe" role="tabpanel" aria-labelledby="result-tab-probe" data-result-panel="probe" hidden>
@@ -344,64 +393,16 @@
         </div>
       </section>
 
-      <section class="section" id="evidence">
-        <div class="container">
-          <div class="section-heading">
-            <h2>What carries the representation?</h2>
-            <p>Three complementary views connect representation quality, the complete input pipeline, and calibrated sensing.</p>
-          </div>
-
-          <div class="evidence-grid">
-            <article class="evidence-card pipeline-card">
-              <span class="evidence-label">Input pipeline</span>
-              <h3>Calibrated force plus history</h3>
-              <div class="mini-metrics">
-                <div><strong>97.67</strong><span>CAFT + FTP-1</span></div>
-                <div><strong>87.50</strong><span>Raw-image + history</span></div>
-                <div><strong>86.17</strong><span>CAFT without history</span></div>
-              </div>
-              <p>These rows compare complete input pipelines rather than isolating encoder-sharing effects.</p>
-            </article>
-
-            <article class="evidence-card">
-              <span class="evidence-label">Representation</span>
-              <h3>Heterogeneous pretraining advantage</h3>
-              <p>Before target adaptation, O6 + G20 pretraining reaches 78.72% BA4 versus 74.66% for O6-only pretraining.</p>
-              <div class="evidence-stamp">+4.06 points</div>
-            </article>
-
-            <article class="evidence-card">
-              <span class="evidence-label">Calibration</span>
-              <h3>Force estimates stay physically explicit</h3>
-              <p>G20 held-out MAEs are 0.053 N, 0.071 N, and 0.254 N for the three components against the SDK reference.</p>
-              <div class="evidence-stamp">0.053 N MAE · Fx</div>
-            </article>
-          </div>
-
-          <figure class="probing-figure">
-            <button class="zoomable" type="button" data-zoom-src="static/images/latent-probing.webp" data-zoom-caption="Left: five-finger tactile responses with phase shading. Right: frozen CAFT features projected by UMAP and colored by phase.">
-              <img src="static/images/latent-probing.webp" width="2018" height="701" alt="Five-finger tactile responses and frozen CAFT feature projection" loading="lazy">
-              <span class="zoom-hint">Click to enlarge</span>
-            </button>
-            <figcaption>
-              <strong>Pretrained tactile representations.</strong> Five-finger tactile responses with phase shading
-              and a UMAP projection of frozen CAFT features. Phase labels are used only for coloring.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
       <section class="section" id="citation">
         <div class="container citation-layout">
           <div class="citation-copy">
             <div class="section-heading compact-heading">
               <h2>Cite this work</h2>
-              <p>This provisional entry will be updated with the arXiv identifier and final publication details.</p>
             </div>
             <div class="resource-list">
-              <a href="https://github.com/linkerbot-org/CAFT" target="_blank" rel="noopener noreferrer">
-                <span>Code repository</span>
-                <strong>github.com/linkerbot-org/CAFT ↗</strong>
+              <a href="https://github.com/yangyan010119/CAFT" target="_blank" rel="noopener noreferrer">
+                <span>Project repository</span>
+                <strong>github.com/yangyan010119/CAFT ↗</strong>
               </a>
               <a href="https://linkerbot.cn" target="_blank" rel="noopener noreferrer">
                 <span>Affiliation</span>
@@ -421,7 +422,7 @@
   author  = {Yang, Yan and Wei, Tongyu and Zhang, Siyuan
              and Xing, Xuetao and Xia, Huaxia},
   year    = {2026},
-  howpublished = {\url{https://linkerbot-org.github.io/CAFT/}}
+  howpublished = {\url{https://github.com/yangyan010119/CAFT}}
 }</code></pre>
           </div>
         </div>
