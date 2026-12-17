@@ -25,6 +25,11 @@
     <script src="static/js/site.js" defer></script>
   </head>
   <body>
+    <div class="page-motion" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" tabindex="-1">
+        <source src="static/media/hand-operations-alpha.webm" type="video/webm">
+      </video>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="topbar" data-header>
@@ -49,6 +54,7 @@
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
           <a href="#project-video">Video</a>
           <a href="#overview">Overview</a>
+          <a href="#tasks">Tasks</a>
           <a href="#method">Method</a>
           <a href="#results">Results</a>
           <a href="#citation">BibTeX</a>
@@ -166,6 +172,67 @@
                 <p>The same tokens support FTP-1 and ACT across six UniVTAC tasks and physical O6 trials.</p>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section task-section" id="tasks">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Task demonstrations</h2>
+            <p>One UniVTAC simulation rollout and one physical O6 rollout, shown as continuous task clips.</p>
+          </div>
+
+          <div class="task-video-grid">
+            <figure class="task-video-card">
+              <div class="task-video-frame">
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster="static/media/task-sim-lift-can-poster.webp"
+                  data-loop-video
+                  aria-label="Simulation Lift Can task with the CAFT policy"
+                >
+                  <source src="static/media/task-sim-lift-can.mp4" type="video/mp4">
+                </video>
+                <span class="task-video-badge">Simulation</span>
+              </div>
+              <figcaption class="task-video-meta">
+                <div>
+                  <h3>Lift Can</h3>
+                  <p>Third-person UniVTAC rollout with tactile force history.</p>
+                </div>
+                <span class="task-video-source">UniVTAC</span>
+              </figcaption>
+            </figure>
+
+            <figure class="task-video-card">
+              <div class="task-video-frame">
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster="static/media/task-real-pour-water-poster.webp"
+                  data-loop-video
+                  aria-label="Real-world Pour Water task with the LinkerBot O6 hand"
+                >
+                  <source src="static/media/task-real-pour-water.mp4" type="video/mp4">
+                </video>
+                <span class="task-video-badge">Real-world</span>
+              </div>
+              <figcaption class="task-video-meta">
+                <div>
+                  <h3>Pour Water</h3>
+                  <p>Physical O6 rollout with head-mounted vision and tactile input.</p>
+                </div>
+                <span class="task-video-source">LinkerBot O6</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

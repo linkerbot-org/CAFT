@@ -35,6 +35,14 @@ static/media/caft-intro-poster.webp
 The MP4 is loaded with `preload="metadata"`, while the poster is preloaded for
 the hero section.
 
+Additional media:
+
+- `task-sim-lift-can.mp4`: simulation task loop
+- `task-real-pour-water.mp4`: physical O6 task loop
+- `hand-operations-alpha.webm`: transparent VP9 background motion derived from
+  the official [Linker Hand O30](https://www.linkerbot.cn/details/LinkerHandO30)
+  product video
+
 ## Assets to replace after release
 
 - Add the arXiv link to the Hero, navigation, and BibTeX entry.
