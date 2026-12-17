@@ -43,9 +43,7 @@
         </button>
 
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="#overview">Overview</a>
           <a href="#project-video">Video</a>
-          <a href="#sensors">Sensors</a>
           <a href="#method">Method</a>
           <a href="#results">Results</a>
           <a href="#citation">BibTeX</a>
@@ -60,7 +58,7 @@
       <section class="hero" id="top">
         <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
         <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
-        <div class="container hero-grid">
+        <div class="container hero-stack">
           <div class="hero-copy">
             <div class="eyebrow">
               <span class="eyebrow-dot"></span>
@@ -71,8 +69,7 @@
               Unified Tactile Encoding with Contact-Anchored Force over Time
             </h1>
             <p class="hero-tagline">
-              One shared tactile encoder that turns calibrated forces, 3D sensing-site anchors, availability masks,
-              and contact history into reusable tokens for robot manipulation policies.
+              One shared tactile encoder for heterogeneous force-sensitive sensors and robot manipulation policies.
             </p>
 
             <div class="authors" role="group" aria-label="Authors">
@@ -98,7 +95,6 @@
               >
                 GitHub repository <span aria-hidden="true">↗</span>
               </a>
-              <a class="button button-quiet" href="#citation">Cite this work</a>
             </div>
           </div>
 
@@ -124,256 +120,14 @@
         </div>
       </section>
 
-      <section class="metric-ribbon" aria-label="Key results">
-        <div class="container metric-grid">
-          <article class="metric-card">
-            <strong>97.67%</strong>
-            <span>CAFT + FTP-1 mean success</span>
-            <small>Six UniVTAC tasks</small>
-          </article>
-          <article class="metric-card metric-accent">
-            <strong>+31.00 pp</strong>
-            <span>over the FTP-1 baseline</span>
-            <small>66.67% → 97.67%</small>
-          </article>
-          <article class="metric-card">
-            <strong>53.33%</strong>
-            <span>Aggregate real-world success</span>
-            <small>Three exploratory O6 tasks</small>
-          </article>
-          <article class="metric-card">
-            <strong>2 sensors</strong>
-            <span>O6 + G20 shared pretraining</span>
-            <small>Different force modalities</small>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="overview">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-index">01</span>
-            <div>
-              <h2>One input-level interface for tactile heterogeneity</h2>
-              <p>
-                CAFT does not translate raw sensor images into a common appearance. It first maps supported sensors
-                to calibrated forces and places each measurement at its 3D sensing-site location.
-              </p>
-            </div>
-          </div>
-
-          <section class="overview-board" aria-label="CAFT conceptual overview">
-            <article class="overview-node">
-              <span class="node-label">1 · Calibrate</span>
-              <h3>Sensor-specific forces</h3>
-              <p>O6 provides scalar normal force. G20 provides three-axis force from a deformation map.</p>
-              <div class="node-visual force-bars" aria-hidden="true">
-                <i style="--v: 28%"></i><i style="--v: 64%"></i><i style="--v: 90%"></i>
-              </div>
-            </article>
-            <span class="board-arrow" aria-hidden="true">→</span>
-            <article class="overview-node key-node">
-              <span class="node-label">2 · Anchor</span>
-              <h3>Force + position + mask</h3>
-              <p>
-                Each site stores observable force components, a hand-frame 3D position, and a mask that distinguishes
-                an unmeasured component from a measured zero.
-              </p>
-              <div class="anchor-tags">
-                <span>Fx</span><span class="missing">Fy</span><span>Fz</span><span>p<sub>i</sub></span>
-              </div>
-            </article>
-            <span class="board-arrow" aria-hidden="true">→</span>
-            <article class="overview-node">
-              <span class="node-label">3 · Encode</span>
-              <h3>Shared spatiotemporal encoder</h3>
-              <p>Fourier features and a shared CNN feed a causal Transformer over the observation history.</p>
-              <div class="node-visual token-preview" aria-hidden="true">
-                <i></i><i></i><i></i><i></i><i></i>
-              </div>
-            </article>
-            <span class="board-arrow" aria-hidden="true">→</span>
-            <article class="overview-node">
-              <span class="node-label">4 · Integrate</span>
-              <h3>Policy-ready tokens</h3>
-              <p>
-                The shared tactile tokens plug into FTP-1 or an ACT-based policy while the encoder remains sensor-agnostic.
-              </p>
-              <div class="policy-pills" aria-hidden="true">
-                <span>FTP-1</span><span>ACT</span>
-              </div>
-            </article>
-          </section>
-
-          <div class="principle-grid">
-            <article class="principle-card">
-              <span class="card-number">A</span>
-              <h3>Input-level unification</h3>
-              <p>
-                Calibration handles sensor-specific mapping. A single encoder processes both scalar normal forces and
-                three-component force arrays.
-              </p>
-            </article>
-            <article class="principle-card">
-              <span class="card-number">B</span>
-              <h3>Physical semantics preserved</h3>
-              <p>
-                Forces share a contact-local basis, and positions share a hand frame. Missing capabilities remain
-                explicit through availability masks.
-              </p>
-            </article>
-            <article class="principle-card">
-              <span class="card-number">C</span>
-              <h3>Reusable across backbones</h3>
-              <p>
-                The same representation can feed FTP-1 or ACT-based policies through a shared tactile-token interface.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-tint" id="sensors">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-index">02</span>
-            <div>
-              <h2>Explore the sensor interface</h2>
-              <p>
-                Switch between the three experimental configurations and scrub through a conceptual nine-frame history.
-                The heatmaps are illustrative; dimensions and sensor roles follow the paper.
-              </p>
-            </div>
-          </div>
-
-          <div class="playground">
-            <div class="playground-tabs" role="tablist" aria-label="Sensor configurations">
-              <button class="sensor-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="sensor-o6" id="tab-o6" data-sensor-tab="o6">
-                <strong>O6</strong>
-                <span>Piezoresistive · 1D force</span>
-              </button>
-              <button class="sensor-tab" type="button" role="tab" aria-selected="false" aria-controls="sensor-g20" id="tab-g20" data-sensor-tab="g20">
-                <strong>G20</strong>
-                <span>Visuotactile · 3-axis force</span>
-              </button>
-              <button class="sensor-tab" type="button" role="tab" aria-selected="false" aria-controls="sensor-univtac" id="tab-univtac" data-sensor-tab="univtac">
-                <strong>UniVTAC</strong>
-                <span>Simulation · 2-pad array</span>
-              </button>
-            </div>
-
-            <div class="sensor-panels">
-              <article class="sensor-panel is-active" id="sensor-o6" role="tabpanel" aria-labelledby="tab-o6" data-sensor-panel="o6">
-                <div class="sensor-visual-card">
-                  <div class="sensor-visual-header">
-                    <span>10 × 4 tactile grid</span>
-                    <span class="schematic-tag">Schematic</span>
-                  </div>
-                  <div class="tactile-map o6" data-tactile-map="o6" role="img" aria-label="Illustrative O6 tactile response"></div>
-                  <div class="frame-control">
-                    <label for="frame-o6">History frame</label>
-                    <input id="frame-o6" type="range" min="0" max="8" value="6" step="1" data-frame-input="o6">
-                    <output data-frame-output="o6">7 / 9</output>
-                  </div>
-                </div>
-                <div class="sensor-details">
-                  <h3>O6 piezoresistive hand</h3>
-                  <p>Calibrated scalar normal force is available at each taxel. Unmeasured tangential components are represented explicitly by the availability mask.</p>
-                  <dl>
-                    <div><dt>Force input</dt><dd>Scalar normal force per taxel</dd></div>
-                    <div><dt>Calibration</dt><dd>Manufacturer per-taxel calibration</dd></div>
-                    <div><dt>Observed role</dt><dd>Physical pretraining and real-world O6 evaluation</dd></div>
-                  </dl>
-                  <div class="mask-row" role="group" aria-label="O6 force-component availability">
-                    <span class="mask-chip off">Fx · unavailable</span>
-                    <span class="mask-chip off">Fy · unavailable</span>
-                    <span class="mask-chip on">Fz · available</span>
-                  </div>
-                </div>
-              </article>
-
-              <article class="sensor-panel" id="sensor-g20" role="tabpanel" aria-labelledby="tab-g20" data-sensor-panel="g20" hidden>
-                <div class="sensor-visual-card">
-                  <div class="sensor-visual-header">
-                    <span>12 × 12 force field</span>
-                    <span class="schematic-tag">Schematic</span>
-                  </div>
-                  <div class="tactile-map g20" data-tactile-map="g20" role="img" aria-label="Illustrative G20 force field"></div>
-                  <div class="frame-control">
-                    <label for="frame-g20">History frame</label>
-                    <input id="frame-g20" type="range" min="0" max="8" value="6" step="1" data-frame-input="g20">
-                    <output data-frame-output="g20">7 / 9</output>
-                  </div>
-                </div>
-                <div class="sensor-details">
-                  <h3>G20 visuotactile hand</h3>
-                  <p>A per-fingertip mapping predicts [Fx, Fy, |Fz|] from the normalized 12 × 12 × 3 deformation map.</p>
-                  <dl>
-                    <div><dt>Force input</dt><dd>Three-axis force estimates</dd></div>
-                    <div><dt>Calibration</dt><dd>Fingertip-specific ridge regression</dd></div>
-                    <div><dt>Observed role</dt><dd>Physical heterogeneous pretraining</dd></div>
-                  </dl>
-                  <div class="mask-row" role="group" aria-label="G20 force-component availability">
-                    <span class="mask-chip on">Fx · available</span>
-                    <span class="mask-chip on">Fy · available</span>
-                    <span class="mask-chip on">Fz · available</span>
-                  </div>
-                </div>
-              </article>
-
-              <article class="sensor-panel" id="sensor-univtac" role="tabpanel" aria-labelledby="tab-univtac" data-sensor-panel="univtac" hidden>
-                <div class="sensor-visual-card">
-                  <div class="sensor-visual-header">
-                    <span>2 × 9 × 8 × 3 force arrays</span>
-                    <span class="schematic-tag">Schematic</span>
-                  </div>
-                  <div class="dual-map">
-                    <div class="pad-wrap"><span>Left pad</span><div class="tactile-map univtac" data-tactile-map="univtac-left" role="img" aria-label="Illustrative left pad force field"></div></div>
-                    <div class="pad-wrap"><span>Right pad</span><div class="tactile-map univtac" data-tactile-map="univtac-right" role="img" aria-label="Illustrative right pad force field"></div></div>
-                  </div>
-                  <div class="frame-control">
-                    <label for="frame-univtac">History frame</label>
-                    <input id="frame-univtac" type="range" min="0" max="8" value="6" step="1" data-frame-input="univtac">
-                    <output data-frame-output="univtac">7 / 9</output>
-                  </div>
-                </div>
-                <div class="sensor-details">
-                  <h3>UniVTAC simulation setup</h3>
-                  <p>All six simulation tasks use two GelSight Mini pads. Nodal contact forces are distributed onto 9 × 8 grids while preserving the vector sum.</p>
-                  <dl>
-                    <div><dt>Force input</dt><dd>Three-component force contribution per grid site</dd></div>
-                    <div><dt>Extraction</dt><dd>Direct simulator forces, not image-predicted forces</dd></div>
-                    <div><dt>Observed role</dt><dd>Downstream simulation policy evaluation</dd></div>
-                  </dl>
-                  <div class="mask-row" role="group" aria-label="UniVTAC force-component availability">
-                    <span class="mask-chip on">Fx · available</span>
-                    <span class="mask-chip on">Fy · available</span>
-                    <span class="mask-chip on">Fz · available</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <div class="mask-explainer">
-              <span class="mask-key"><i class="key-zero"></i> measured zero</span>
-              <span class="mask-key"><i class="key-missing"></i> unavailable or invalid component</span>
-              <p>Multiplying force features by the observed-component indicator prevents missing components from being interpreted as physical zeros.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="section" id="method">
         <div class="container">
           <div class="section-heading">
-            <span class="section-index">03</span>
-            <div>
-              <h2>From calibrated contact forces to policy tokens</h2>
-              <p>
-                Only calibration and pretraining reconstruction decoders are sensor-specific. The encoding weights
-                between the force interface and the tactile tokens are shared.
-              </p>
-            </div>
+            <h2>From calibrated contact forces to policy tokens</h2>
+            <p>
+              Only calibration and pretraining reconstruction decoders are sensor-specific. The encoding weights
+              between the force interface and the tactile tokens are shared.
+            </p>
           </div>
 
           <figure class="architecture-figure">
@@ -420,14 +174,11 @@
       <section class="section section-dark" id="results">
         <div class="container">
           <div class="section-heading section-heading-light">
-            <span class="section-index">04</span>
-            <div>
-              <h2>Results across simulation and physical O6 trials</h2>
-              <p>
-                Select an evaluation view. All numbers are from the current manuscript; real-world results use
-                20 trials per task-policy pair and are descriptive.
-              </p>
-            </div>
+            <h2>Results across simulation and physical O6 trials</h2>
+            <p>
+              Select an evaluation view. All numbers are from the current manuscript; real-world results use
+              20 trials per task-policy pair and are descriptive.
+            </p>
           </div>
 
           <div class="results-shell">
@@ -596,11 +347,8 @@
       <section class="section" id="evidence">
         <div class="container">
           <div class="section-heading">
-            <span class="section-index">05</span>
-            <div>
-              <h2>What carries the representation?</h2>
-              <p>Three complementary views connect representation quality, the complete input pipeline, and calibrated sensing.</p>
-            </div>
+            <h2>What carries the representation?</h2>
+            <p>Three complementary views connect representation quality, the complete input pipeline, and calibrated sensing.</p>
           </div>
 
           <div class="evidence-grid">
@@ -647,11 +395,8 @@
         <div class="container citation-layout">
           <div class="citation-copy">
             <div class="section-heading compact-heading">
-              <span class="section-index">06</span>
-              <div>
-                <h2>Cite this work</h2>
-                <p>This provisional entry will be updated with the arXiv identifier and final publication details.</p>
-              </div>
+              <h2>Cite this work</h2>
+              <p>This provisional entry will be updated with the arXiv identifier and final publication details.</p>
             </div>
             <div class="resource-list">
               <a href="https://github.com/linkerbot-org/CAFT" target="_blank" rel="noopener noreferrer">

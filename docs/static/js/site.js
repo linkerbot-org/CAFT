@@ -64,65 +64,11 @@
     });
   };
 
-  const sensorButtons = [...document.querySelectorAll("[data-sensor-tab]")];
-  const sensorPanels = [...document.querySelectorAll("[data-sensor-panel]")];
-  sensorButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      activatePanel(sensorButtons, sensorPanels, button.dataset.sensorTab, "sensorTab", "sensorPanel");
-    });
-  });
-
   const resultButtons = [...document.querySelectorAll("[data-result-tab]")];
   const resultPanels = [...document.querySelectorAll("[data-result-panel]")];
   resultButtons.forEach((button) => {
     button.addEventListener("click", () => {
       activatePanel(resultButtons, resultPanels, button.dataset.resultTab, "resultTab", "resultPanel");
-    });
-  });
-
-  const mapConfigs = {
-    o6: { cols: 10, rows: 4, phase: 0.4 },
-    g20: { cols: 12, rows: 12, phase: 1.3 },
-    "univtac-left": { cols: 9, rows: 8, phase: 2.1 },
-    "univtac-right": { cols: 9, rows: 8, phase: 2.8 }
-  };
-
-  const renderMap = (map, frame = 6) => {
-    const key = map.dataset.tactileMap;
-    const config = mapConfigs[key];
-    if (!config) return;
-
-    const count = config.cols * config.rows;
-    const time = frame / 8;
-    const cells = Array.from({ length: count }, (_, index) => {
-      const col = index % config.cols;
-      const row = Math.floor(index / config.cols);
-      const cx = (col - (config.cols - 1) / 2) / config.cols;
-      const cy = (row - (config.rows - 1) / 2) / config.rows;
-      const radius = Math.sqrt(cx * cx + cy * cy);
-      const wave = Math.sin((col * 0.8 + row * 1.1) * 0.72 + config.phase + time * 4.6);
-      const contact = Math.exp(-radius * 7.5) * (0.52 + 0.38 * Math.sin(time * Math.PI));
-      const heat = Math.max(0.03, Math.min(0.98, 0.12 + contact * 0.9 + wave * 0.09));
-      return `<span style="--heat:${heat.toFixed(3)}"></span>`;
-    }).join("");
-
-    map.innerHTML = cells;
-  };
-
-  const maps = [...document.querySelectorAll("[data-tactile-map]")];
-  maps.forEach((map) => renderMap(map, 6));
-
-  const frameInputs = [...document.querySelectorAll("[data-frame-input]")];
-  frameInputs.forEach((input) => {
-    const sensor = input.dataset.frameInput;
-    input.addEventListener("input", () => {
-      const frame = Number(input.value);
-      const output = document.querySelector(`[data-frame-output="${sensor}"]`);
-      if (output) output.textContent = `${frame + 1} / 9`;
-
-      maps
-        .filter((map) => map.dataset.tactileMap === sensor || (sensor === "univtac" && map.dataset.tactileMap.startsWith("univtac-")))
-        .forEach((map) => renderMap(map, frame));
     });
   });
 
