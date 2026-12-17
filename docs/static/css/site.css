@@ -312,10 +312,10 @@ sup {
 }
 
 .hero-hand {
-  position: fixed;
-  top: 86px;
+  position: absolute;
+  top: 82px;
   right: clamp(24px, calc((100vw - 1240px) / 2 - 260px), 96px);
-  z-index: 2;
+  z-index: 0;
   width: clamp(190px, 14vw, 280px);
   opacity: 0.8;
   pointer-events: none;
