@@ -39,9 +39,9 @@ Additional media:
 
 - `task-sim-lift-can.mp4`: simulation task loop
 - `task-real-pour-water.mp4`: physical O6 task loop
-- `hand-operations-alpha.webm`: transparent VP9 background motion derived from
-  the official [Linker Hand O30](https://www.linkerbot.cn/details/LinkerHandO30)
-  product video
+- `hand-corner-alpha.webm`: compact transparent VP9 hand loop for the top-right
+  of the hero section, derived from the official
+  [Linker Hand O30](https://www.linkerbot.cn/details/LinkerHandO30) product video
 
 ## Assets to replace after release
 

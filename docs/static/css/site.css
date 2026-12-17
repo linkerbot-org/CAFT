@@ -39,7 +39,7 @@ html {
 body {
   margin: 0;
   color: var(--text);
-  background: linear-gradient(180deg, #fbfefe 0%, #f6fbfa 52%, #fbfefe 100%);
+  background: var(--surface);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.65;
@@ -49,32 +49,6 @@ body {
 
 body.nav-open {
   overflow: hidden;
-}
-
-.page-motion {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  opacity: 0.095;
-  pointer-events: none;
-  filter: grayscale(0.45) contrast(1.05) blur(0.45px);
-  mix-blend-mode: multiply;
-  mask-image: radial-gradient(ellipse at 50% 42%, #000 18%, rgba(0, 0, 0, 0.82) 56%, transparent 96%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 18%, rgba(0, 0, 0, 0.82) 56%, transparent 96%);
-}
-
-.page-motion video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.04);
-}
-
-main,
-.footer {
-  position: relative;
-  z-index: 1;
 }
 
 button,
@@ -298,7 +272,7 @@ sup {
   overflow: hidden;
   padding: 96px 0 56px;
   background:
-    linear-gradient(180deg, rgba(247, 252, 252, 0.84) 0%, rgba(242, 249, 248, 0.8) 54%, rgba(255, 255, 255, 0.9) 100%);
+    linear-gradient(180deg, #f7fcfc 0%, #f2f9f8 54%, #ffffff 100%);
 }
 
 .hero::before {
@@ -337,8 +311,28 @@ sup {
   background: radial-gradient(circle, rgba(227, 149, 93, 0.13), transparent 68%);
 }
 
+.hero-hand {
+  position: absolute;
+  top: 82px;
+  right: 24px;
+  z-index: 0;
+  width: clamp(150px, 11.5vw, 220px);
+  opacity: 0.76;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 30px rgba(12, 39, 49, 0.1));
+  mask-image: radial-gradient(ellipse at 52% 48%, #000 62%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse at 52% 48%, #000 62%, transparent 100%);
+}
+
+.hero-hand video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .hero-stack {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -1083,7 +1077,7 @@ sup {
 }
 
 .section-tint {
-  background: rgba(244, 248, 248, 0.7);
+  background: var(--surface-soft);
 }
 
 .section-dark {
@@ -2154,6 +2148,12 @@ figcaption strong {
   cursor: pointer;
 }
 
+@media (max-width: 1400px) {
+  .hero-hand {
+    display: none;
+  }
+}
+
 @media (max-width: 1060px) {
   .hero-copy {
     max-width: 900px;
@@ -2413,7 +2413,7 @@ figcaption strong {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-motion {
+  .hero-hand {
     display: none;
   }
 

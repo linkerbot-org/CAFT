@@ -12,17 +12,17 @@
   window.addEventListener("scroll", updateHeader, { passive: true });
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pageMotion = document.querySelector(".page-motion");
-  const motionVideo = pageMotion?.querySelector("video");
+  const heroHand = document.querySelector(".hero-hand");
+  const handVideo = heroHand?.querySelector("video");
 
-  if (pageMotion) {
+  if (heroHand) {
     const supportsVp9 =
-      motionVideo instanceof HTMLVideoElement &&
-      motionVideo.canPlayType('video/webm; codecs="vp9"') !== "";
+      handVideo instanceof HTMLVideoElement &&
+      handVideo.canPlayType('video/webm; codecs="vp9"') !== "";
     if (reducedMotion || !supportsVp9) {
-      pageMotion.remove();
+      heroHand.remove();
     } else {
-      motionVideo.play().catch(() => {});
+      handVideo.play().catch(() => {});
     }
   }
 
