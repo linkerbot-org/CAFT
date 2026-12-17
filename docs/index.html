@@ -14,7 +14,9 @@
       content="Contact-anchored force over time: one shared tactile encoder for heterogeneous sensors and robot policies."
     >
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://linkerbot-org.github.io/CAFT/static/media/caft-intro-poster.webp">
     <title>CAFT | Unified Tactile Encoding with Contact-Anchored Force over Time</title>
+    <link rel="preload" as="image" href="static/media/caft-intro-poster.webp">
     <link rel="stylesheet" href="static/css/site.css">
     <script src="static/js/site.js" defer></script>
   </head>
@@ -42,10 +44,10 @@
 
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
           <a href="#overview">Overview</a>
+          <a href="#project-video">Video</a>
           <a href="#sensors">Sensors</a>
           <a href="#method">Method</a>
           <a href="#results">Results</a>
-          <a href="#demos">Demos</a>
           <a href="#citation">BibTeX</a>
           <a class="nav-github" href="https://github.com/linkerbot-org/CAFT" target="_blank" rel="noopener noreferrer">
             GitHub <span aria-hidden="true">↗</span>
@@ -86,7 +88,8 @@
             </div>
 
             <div class="hero-actions" role="group" aria-label="Project resources">
-              <a class="button button-primary" href="#results">Explore results</a>
+              <a class="button button-primary" href="#project-video">Watch overview</a>
+              <a class="button button-secondary" href="#results">Explore results</a>
               <a
                 class="button button-secondary"
                 href="https://github.com/linkerbot-org/CAFT"
@@ -97,85 +100,27 @@
               </a>
               <a class="button button-quiet" href="#citation">Cite this work</a>
             </div>
-            <p class="hero-status">
-              <span class="status-pill">Prototype</span>
-              arXiv and model links will be added after release. All results shown here follow the current manuscript.
-            </p>
           </div>
 
-          <aside class="hero-visual" aria-label="Conceptual CAFT pipeline">
-            <div class="visual-topline">
-              <span>Contact-anchored tactile encoding</span>
-              <span class="visual-live"><i></i> Interactive schematic</span>
+          <figure class="hero-video" id="project-video">
+            <div class="hero-video-frame">
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="static/media/caft-intro-poster.webp"
+                aria-label="CAFT project overview video with English subtitles"
+              >
+                <source src="static/media/caft-intro-web.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+                <a href="static/media/caft-intro-web.mp4">Download the CAFT overview video.</a>
+              </video>
             </div>
-
-            <div class="signal-board">
-              <div class="signal-column input-stack">
-                <span class="mini-kicker">Inputs</span>
-                <div class="sensor-chip">
-                  <span class="sensor-chip-name">O6</span>
-                  <span class="sensor-chip-type">1D normal force</span>
-                  <span class="force-pips" aria-hidden="true">
-                    <i class="muted"></i><i class="muted"></i><i class="active"></i>
-                  </span>
-                </div>
-                <div class="sensor-chip">
-                  <span class="sensor-chip-name">G20</span>
-                  <span class="sensor-chip-type">3-axis force</span>
-                  <span class="force-pips" aria-hidden="true">
-                    <i class="active"></i><i class="active"></i><i class="active"></i>
-                  </span>
-                </div>
-                <div class="sensor-chip compact">
-                  <span class="sensor-chip-name">UniVTAC</span>
-                  <span class="sensor-chip-type">2-pad force array</span>
-                </div>
-              </div>
-
-              <div class="signal-arrow" aria-hidden="true">→</div>
-
-              <div class="signal-column anchor-stack">
-                <span class="mini-kicker">Anchor</span>
-                <div class="mini-grid" aria-hidden="true">
-                  <span style="--h: 0.22"></span><span style="--h: 0.36"></span><span style="--h: 0.72"></span>
-                  <span style="--h: 0.44"></span><span style="--h: 0.93"></span><span style="--h: 0.59"></span>
-                  <span style="--h: 0.29"></span><span style="--h: 0.54"></span><span style="--h: 0.8"></span>
-                </div>
-                <div class="anchor-meta">
-                  <span class="anchor-dot"></span>
-                  <span>3D site position</span>
-                </div>
-                <div class="anchor-meta">
-                  <span class="mask-dot"></span>
-                  <span>available / missing</span>
-                </div>
-              </div>
-
-              <div class="signal-arrow" aria-hidden="true">→</div>
-
-              <div class="signal-column encoder-stack">
-                <span class="mini-kicker">Shared encoder</span>
-                <div class="history-strip" role="img" aria-label="Nine-frame causal history">
-                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <div class="token-strip" role="img" aria-label="Tactile tokens">
-                  <i></i><i></i><i></i><i></i><i></i>
-                </div>
-                <div class="policy-split">
-                  <span>FTP-1</span>
-                  <span>ACT</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="visual-caption">
-              <span>force</span>
-              <span>position</span>
-              <span>mask</span>
-              <span>history</span>
-              <span class="caption-final">shared tokens</span>
-            </div>
-          </aside>
+            <figcaption class="hero-video-meta">
+              <span><strong>Project overview</strong> · 29.5 s · subtitles included</span>
+              <a href="static/media/caft-intro-web.mp4" download>Download video</a>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -698,64 +643,11 @@
         </div>
       </section>
 
-      <section class="section section-tint" id="demos">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-index">06</span>
-            <div>
-              <h2>Physical O6 task setups</h2>
-              <p>
-                Three real-world tasks test compatibility and transfer on the LinkerBot O6 hand. Each task-policy pair
-                uses 20 trials; these stills are ready to be replaced by short video clips when released.
-              </p>
-            </div>
-          </div>
-
-          <div class="demo-grid">
-            <article class="demo-card">
-              <div class="demo-image">
-                <img src="static/images/manipulation-sequences.webp" alt="Simulation and real-world blind-grasp task sequences" loading="lazy">
-                <span class="demo-tag">Blind Grasp</span>
-              </div>
-              <div class="demo-body">
-                <p>The chest camera sees the box exterior while the contents remain hidden from the policy.</p>
-                <div class="demo-score"><span>FTP-1</span><strong>70%</strong><span>CAFT + FTP-1</span><strong>70%</strong></div>
-                <small>14 / 20 vs 14 / 20 trials</small>
-              </div>
-            </article>
-
-            <article class="demo-card">
-              <div class="demo-image">
-                <img src="static/images/pour-water.jpg" alt="Real-world Pour Water task setup with the O6 hand" loading="lazy">
-                <span class="demo-tag">Pour Water</span>
-              </div>
-              <div class="demo-body">
-                <p>Only the head-mounted camera is provided; wrist occluders partly block the contact region.</p>
-                <div class="demo-score"><span>FTP-1</span><strong>40%</strong><span>CAFT + FTP-1</span><strong>50%</strong></div>
-                <small>8 / 20 → 10 / 20 trials</small>
-              </div>
-            </article>
-
-            <article class="demo-card">
-              <div class="demo-image">
-                <img src="static/images/lift-bottle.jpg" alt="Real-world Lift Bottle task setup with the O6 hand" loading="lazy">
-                <span class="demo-tag">Lift Bottle</span>
-              </div>
-              <div class="demo-body">
-                <p>The task succeeds when the bottle is finally placed upright after lifting.</p>
-                <div class="demo-score"><span>FTP-1</span><strong>5%</strong><span>CAFT + FTP-1</span><strong>40%</strong></div>
-                <small>1 / 20 → 8 / 20 trials</small>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section class="section" id="citation">
         <div class="container citation-layout">
           <div class="citation-copy">
             <div class="section-heading compact-heading">
-              <span class="section-index">07</span>
+              <span class="section-index">06</span>
               <div>
                 <h2>Cite this work</h2>
                 <p>This provisional entry will be updated with the arXiv identifier and final publication details.</p>
@@ -797,7 +689,7 @@
           <strong>CAFT</strong>
           <span>Unified Tactile Encoding with Contact-Anchored Force over Time</span>
         </div>
-        <p>Static prototype · Last updated December 2026</p>
+        <p>Project page · Last updated December 2026</p>
       </div>
     </footer>
 
