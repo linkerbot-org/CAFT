@@ -2,7 +2,7 @@
 
 Static project page for:
 
-https://yangyan010119.github.io/CAFT/
+https://linkerbot-org.github.io/CAFT/
 
 ## Preview
 
@@ -16,7 +16,7 @@ Then open `http://localhost:8000/`.
 
 ## Deploy to GitHub Pages
 
-1. Copy the contents of this directory into `docs/` in `yangyan010119/CAFT`.
+1. Publish this directory as `/CAFT/` in `linkerbot-org/linkerbot-org.github.io`.
 2. In GitHub repository settings, open **Pages**.
 3. Set **Source** to **Deploy from a branch**.
 4. Select branch `main` and folder `/docs`.

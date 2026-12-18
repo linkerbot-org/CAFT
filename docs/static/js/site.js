@@ -95,26 +95,59 @@
     sections.forEach((section) => observer.observe(section));
   }
 
-  const activatePanel = (buttons, panels, activeKey, buttonAttr, panelAttr) => {
-    buttons.forEach((button) => {
-      const active = button.dataset[buttonAttr] === activeKey;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-selected", String(active));
+  const gainCards = [...document.querySelectorAll("[data-gain-card]")];
+
+  const resetGainCard = (card) => {
+    card.querySelectorAll("[data-gain-number]").forEach((number) => {
+      number.textContent = Number(number.dataset.from).toFixed(Number(number.dataset.decimals || 0));
     });
-    panels.forEach((panel) => {
-      const active = panel.dataset[panelAttr] === activeKey;
-      panel.classList.toggle("is-active", active);
-      panel.hidden = !active;
+    card.querySelectorAll("[data-gain-bar]").forEach((bar) => {
+      bar.style.width = `${Number(bar.dataset.from)}%`;
     });
   };
 
-  const resultButtons = [...document.querySelectorAll("[data-result-tab]")];
-  const resultPanels = [...document.querySelectorAll("[data-result-panel]")];
-  resultButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      activatePanel(resultButtons, resultPanels, button.dataset.resultTab, "resultTab", "resultPanel");
+  const animateGainCard = (card) => {
+    const numbers = [...card.querySelectorAll("[data-gain-number]")];
+    const bars = [...card.querySelectorAll("[data-gain-bar]")];
+    bars.forEach((bar) => {
+      bar.style.width = `${Number(bar.dataset.to)}%`;
     });
-  });
+
+    const duration = 1100;
+    let startTime = 0;
+    const tick = (now) => {
+      if (!startTime) startTime = now;
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      numbers.forEach((number) => {
+        const from = Number(number.dataset.from);
+        const to = Number(number.dataset.to);
+        const decimals = Number(number.dataset.decimals || 0);
+        number.textContent = (from + (to - from) * eased).toFixed(decimals);
+      });
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  if (gainCards.length && !reducedMotion) {
+    gainCards.forEach(resetGainCard);
+    if ("IntersectionObserver" in window) {
+      const gainObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            animateGainCard(entry.target);
+            gainObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.35 }
+      );
+      gainCards.forEach((card) => gainObserver.observe(card));
+    } else {
+      gainCards.forEach(animateGainCard);
+    }
+  }
 
   const dialog = document.querySelector("#image-dialog");
   const dialogImage = document.querySelector("#dialog-image");

@@ -14,15 +14,15 @@
       content="Contact-anchored force over time: one shared tactile encoder for heterogeneous sensors and robot policies."
     >
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yangyan010119.github.io/CAFT/">
-    <meta property="og:image" content="https://yangyan010119.github.io/CAFT/static/media/caft-intro-poster.webp">
+    <meta property="og:url" content="https://linkerbot-org.github.io/CAFT/">
+    <meta property="og:image" content="https://linkerbot-org.github.io/CAFT/static/media/caft-intro-poster.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://yangyan010119.github.io/CAFT/static/media/caft-intro-poster.webp">
-    <link rel="canonical" href="https://yangyan010119.github.io/CAFT/">
+    <meta name="twitter:image" content="https://linkerbot-org.github.io/CAFT/static/media/caft-intro-poster.webp">
+    <link rel="canonical" href="https://linkerbot-org.github.io/CAFT/">
     <title>CAFT | Unified Tactile Encoding with Contact-Anchored Force over Time</title>
     <link rel="preload" as="image" href="static/media/caft-intro-poster.webp">
-    <link rel="stylesheet" href="static/css/site.css?v=20261217-4">
-    <script src="static/js/site.js?v=20261217-4" defer></script>
+    <link rel="stylesheet" href="static/css/site.css?v=20261218-1">
+    <script src="static/js/site.js?v=20261218-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -51,9 +51,8 @@
           <a href="#overview">Overview</a>
           <a href="#tasks">Tasks</a>
           <a href="#method">Method</a>
-          <a href="#results">Results</a>
           <a href="#citation">BibTeX</a>
-          <a class="nav-github" href="https://github.com/yangyan010119/CAFT" target="_blank" rel="noopener noreferrer">
+          <a class="nav-github" href="https://github.com/linkerbot-org/CAFT" target="_blank" rel="noopener noreferrer">
             GitHub <span aria-hidden="true">↗</span>
           </a>
         </nav>
@@ -100,7 +99,7 @@
               <a class="button button-primary" href="#overview">Overview</a>
               <a
                 class="button button-secondary"
-                href="https://github.com/yangyan010119/CAFT"
+                href="https://github.com/linkerbot-org/CAFT"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -179,8 +178,8 @@
       <section class="section task-section" id="tasks">
         <div class="container">
           <div class="section-heading">
-            <h2>Task demonstrations</h2>
-            <p>One UniVTAC simulation rollout and one physical O6 rollout, shown as continuous task clips.</p>
+            <h2>Task demonstrations and success gains</h2>
+            <p>UniVTAC simulation and physical O6 rollouts, paired directly with their measured success improvements.</p>
           </div>
 
           <div class="task-video-grid">
@@ -233,6 +232,126 @@
                 <span class="task-video-source">LinkerBot O6</span>
               </figcaption>
             </figure>
+          </div>
+
+          <div class="gain-grid">
+            <article class="gain-card" data-gain-card>
+              <div class="gain-card-head">
+                <span>Simulation · UniVTAC</span>
+                <h3>Mean success across six tasks</h3>
+              </div>
+
+              <div class="gain-row">
+                <div class="gain-row-top">
+                  <div>
+                    <strong>CAFT + FTP-1</strong>
+                    <span>FTP-1 baseline: 66.67%</span>
+                  </div>
+                  <div class="gain-value">
+                    <span data-gain-number data-from="66.67" data-to="97.67" data-decimals="2">97.67</span><small>%</small>
+                  </div>
+                </div>
+                <div class="gain-bars">
+                  <i class="gain-base" style="--value: 66.67%"></i>
+                  <i class="gain-caft" data-gain-bar data-from="66.67" data-to="97.67" style="--target: 97.67%"></i>
+                </div>
+                <div class="gain-row-foot">
+                  <span>FTP-1</span>
+                  <b>+31.00 pp</b>
+                </div>
+              </div>
+
+              <div class="gain-row">
+                <div class="gain-row-top">
+                  <div>
+                    <strong>CAFT + ACT</strong>
+                    <span>ACT baseline: 47.83%</span>
+                  </div>
+                  <div class="gain-value">
+                    <span data-gain-number data-from="47.83" data-to="60.00" data-decimals="2">60.00</span><small>%</small>
+                  </div>
+                </div>
+                <div class="gain-bars">
+                  <i class="gain-base" style="--value: 47.83%"></i>
+                  <i class="gain-caft orange" data-gain-bar data-from="47.83" data-to="60.00" style="--target: 60.00%"></i>
+                </div>
+                <div class="gain-row-foot">
+                  <span>UniVTAC-ACT</span>
+                  <b class="orange-text">+12.17 pp</b>
+                </div>
+              </div>
+
+              <p class="gain-note">100 paired-seed episodes per task-policy pair.</p>
+            </article>
+
+            <article class="gain-card" data-gain-card>
+              <div class="gain-card-head">
+                <span>Real-world · O6</span>
+                <h3>Physical manipulation gains</h3>
+              </div>
+
+              <div class="gain-row">
+                <div class="gain-row-top">
+                  <div>
+                    <strong>Aggregate O6</strong>
+                    <span>FTP-1 baseline: 38.33%</span>
+                  </div>
+                  <div class="gain-value">
+                    <span data-gain-number data-from="38.33" data-to="53.33" data-decimals="2">53.33</span><small>%</small>
+                  </div>
+                </div>
+                <div class="gain-bars">
+                  <i class="gain-base" style="--value: 38.33%"></i>
+                  <i class="gain-caft" data-gain-bar data-from="38.33" data-to="53.33" style="--target: 53.33%"></i>
+                </div>
+                <div class="gain-row-foot">
+                  <span>23 / 60 → 32 / 60</span>
+                  <b>+15.00 pp</b>
+                </div>
+              </div>
+
+              <div class="gain-row compact">
+                <div class="gain-row-top">
+                  <div>
+                    <strong>Pour Water</strong>
+                    <span>FTP-1 baseline: 40%</span>
+                  </div>
+                  <div class="gain-value">
+                    <span data-gain-number data-from="40" data-to="50" data-decimals="0">50</span><small>%</small>
+                  </div>
+                </div>
+                <div class="gain-bars">
+                  <i class="gain-base" style="--value: 40%"></i>
+                  <i class="gain-caft" data-gain-bar data-from="40" data-to="50" style="--target: 50%"></i>
+                </div>
+                <div class="gain-row-foot">
+                  <span>8 / 20 → 10 / 20</span>
+                  <b>+10 pp</b>
+                </div>
+              </div>
+
+              <div class="gain-row compact">
+                <div class="gain-row-top">
+                  <div>
+                    <strong>Lift Bottle</strong>
+                    <span>FTP-1 baseline: 5%</span>
+                  </div>
+                  <div class="gain-value">
+                    <span data-gain-number data-from="5" data-to="40" data-decimals="0">40</span><small>%</small>
+                  </div>
+                </div>
+                <div class="gain-bars">
+                  <i class="gain-base" style="--value: 5%"></i>
+                  <i class="gain-caft" data-gain-bar data-from="5" data-to="40" style="--target: 40%"></i>
+                </div>
+                <div class="gain-row-foot">
+                  <span>1 / 20 → 8 / 20</span>
+                  <b>+35 pp</b>
+                </div>
+              </div>
+
+              <p class="gain-note">20 physical trials per task-policy pair. Blind Grasp is shown as a qualitative compatibility check.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -288,178 +407,6 @@
         </div>
       </section>
 
-      <section class="section section-tint" id="results">
-        <div class="container">
-          <div class="section-heading">
-            <h2>Results across simulation and physical O6 trials</h2>
-            <p>
-              Select an evaluation view. All numbers are from the current manuscript; real-world results use
-              20 trials per task-policy pair and are descriptive.
-            </p>
-          </div>
-
-          <div class="results-shell">
-            <div class="result-tabs" role="tablist" aria-label="Result views">
-              <button class="result-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="result-ftp1" id="result-tab-ftp1" data-result-tab="ftp1">UniVTAC · FTP-1</button>
-              <button class="result-tab" type="button" role="tab" aria-selected="false" aria-controls="result-act" id="result-tab-act" data-result-tab="act">UniVTAC · ACT</button>
-              <button class="result-tab" type="button" role="tab" aria-selected="false" aria-controls="result-real" id="result-tab-real" data-result-tab="real">Real-world O6</button>
-              <button class="result-tab" type="button" role="tab" aria-selected="false" aria-controls="result-probe" id="result-tab-probe" data-result-tab="probe">Probing &amp; calibration</button>
-            </div>
-
-            <article class="result-panel is-active" id="result-ftp1" role="tabpanel" aria-labelledby="result-tab-ftp1" data-result-panel="ftp1">
-              <div class="result-summary">
-                <div class="result-big">
-                  <span>CAFT + FTP-1</span>
-                  <strong>97.67<small>%</small></strong>
-                  <p>Mean success over six UniVTAC tasks</p>
-                </div>
-                <div class="result-delta">
-                  <span>FTP-1 baseline</span>
-                  <strong>66.67%</strong>
-                  <p><b>+31.00 percentage points</b> under the matched evaluation protocol</p>
-                </div>
-                <div class="legend">
-                  <span><i class="legend-base"></i>FTP-1</span>
-                  <span><i class="legend-caft"></i>CAFT + FTP-1</span>
-                </div>
-              </div>
-
-              <div class="task-chart" role="group" aria-label="UniVTAC task success rates for FTP-1 and CAFT plus FTP-1">
-                <div class="task-row">
-                  <span class="task-name">Lift Bottle</span>
-                  <div class="bar-pair">
-                    <div class="bar-line" style="--value: 97"><span>97</span><i></i></div>
-                    <div class="bar-line caft" style="--value: 96"><span>96</span><i></i></div>
-                  </div>
-                </div>
-                <div class="task-row">
-                  <span class="task-name">Pull-out Key</span>
-                  <div class="bar-pair">
-                    <div class="bar-line" style="--value: 48"><span>48</span><i></i></div>
-                    <div class="bar-line caft" style="--value: 97"><span>97</span><i></i></div>
-                  </div>
-                </div>
-                <div class="task-row">
-                  <span class="task-name">Lift Can</span>
-                  <div class="bar-pair">
-                    <div class="bar-line" style="--value: 65"><span>65</span><i></i></div>
-                    <div class="bar-line caft" style="--value: 100"><span>100</span><i></i></div>
-                  </div>
-                </div>
-                <div class="task-row">
-                  <span class="task-name">Put Bottle</span>
-                  <div class="bar-pair">
-                    <div class="bar-line" style="--value: 47"><span>47</span><i></i></div>
-                    <div class="bar-line caft" style="--value: 98"><span>98</span><i></i></div>
-                  </div>
-                </div>
-                <div class="task-row">
-                  <span class="task-name">Insert Hole</span>
-                  <div class="bar-pair">
-                    <div class="bar-line" style="--value: 64"><span>64</span><i></i></div>
-                    <div class="bar-line caft" style="--value: 96"><span>96</span><i></i></div>
-                  </div>
-                </div>
-                <div class="task-row">
-                  <span class="task-name">Insert Tube</span>
-                  <div class="bar-pair">
-                    <div class="bar-line" style="--value: 79"><span>79</span><i></i></div>
-                    <div class="bar-line caft" style="--value: 99"><span>99</span><i></i></div>
-                  </div>
-                </div>
-              </div>
-              <p class="result-note">Controlled comparisons use matched task-specific training data, update counts, and checkpoint selection within each policy family.</p>
-            </article>
-
-            <article class="result-panel" id="result-act" role="tabpanel" aria-labelledby="result-tab-act" data-result-panel="act" hidden>
-              <div class="result-summary">
-                <div class="result-big">
-                  <span>CAFT + UniVTAC-ACT</span>
-                  <strong>60.00<small>%</small></strong>
-                  <p>Mean success over six UniVTAC tasks</p>
-                </div>
-                <div class="result-delta">
-                  <span>UniVTAC-ACT baseline</span>
-                  <strong>47.83%</strong>
-                  <p><b>+12.17 percentage points</b> across the evaluated task suite</p>
-                </div>
-                <div class="legend">
-                  <span><i class="legend-base"></i>UniVTAC-ACT</span>
-                  <span><i class="legend-caft"></i>CAFT + ACT</span>
-                </div>
-              </div>
-
-              <div class="task-chart" role="group" aria-label="UniVTAC task success rates for ACT and CAFT plus ACT">
-                <div class="task-row"><span class="task-name">Lift Bottle</span><div class="bar-pair"><div class="bar-line" style="--value: 64"><span>64</span><i></i></div><div class="bar-line caft" style="--value: 65"><span>65</span><i></i></div></div></div>
-                <div class="task-row"><span class="task-name">Pull-out Key</span><div class="bar-pair"><div class="bar-line" style="--value: 51"><span>51</span><i></i></div><div class="bar-line caft" style="--value: 48"><span>48</span><i></i></div></div></div>
-                <div class="task-row"><span class="task-name">Lift Can</span><div class="bar-pair"><div class="bar-line" style="--value: 26"><span>26</span><i></i></div><div class="bar-line caft" style="--value: 32"><span>32</span><i></i></div></div></div>
-                <div class="task-row"><span class="task-name">Put Bottle</span><div class="bar-pair"><div class="bar-line" style="--value: 68"><span>68</span><i></i></div><div class="bar-line caft" style="--value: 81"><span>81</span><i></i></div></div></div>
-                <div class="task-row"><span class="task-name">Insert Hole</span><div class="bar-pair"><div class="bar-line" style="--value: 22"><span>22</span><i></i></div><div class="bar-line caft" style="--value: 35"><span>35</span><i></i></div></div></div>
-                <div class="task-row"><span class="task-name">Insert Tube</span><div class="bar-pair"><div class="bar-line" style="--value: 56"><span>56</span><i></i></div><div class="bar-line caft" style="--value: 99"><span>99</span><i></i></div></div></div>
-              </div>
-              <p class="result-note">CAFT improves average ACT performance, with task-level gains and regressions that vary across the six tasks.</p>
-            </article>
-
-            <article class="result-panel" id="result-real" role="tabpanel" aria-labelledby="result-tab-real" data-result-panel="real" hidden>
-              <div class="result-summary">
-                <div class="result-big">
-                  <span>CAFT + FTP-1</span>
-                  <strong>53.33<small>%</small></strong>
-                  <p>Aggregate physical O6 success</p>
-                </div>
-                <div class="result-delta">
-                  <span>FTP-1 baseline</span>
-                  <strong>38.33%</strong>
-                  <p><b>32/60 vs 23/60 successful trials</b> across three tasks</p>
-                </div>
-                <div class="legend">
-                  <span><i class="legend-base"></i>FTP-1</span>
-                  <span><i class="legend-caft"></i>CAFT + FTP-1</span>
-                </div>
-              </div>
-
-              <div class="task-chart" role="group" aria-label="Real-world O6 task success rates">
-                <div class="task-row"><span class="task-name">Pour Water</span><div class="bar-pair"><div class="bar-line" style="--value: 40"><span>40</span><i></i></div><div class="bar-line caft" style="--value: 50"><span>50</span><i></i></div></div></div>
-                <div class="task-row"><span class="task-name">Lift Bottle</span><div class="bar-pair"><div class="bar-line" style="--value: 5"><span>5</span><i></i></div><div class="bar-line caft" style="--value: 40"><span>40</span><i></i></div></div></div>
-              </div>
-              <p class="result-note">Exploratory evaluation: 20 physical trials per task-policy pair. Blind Grasp is reported as a qualitative compatibility check rather than a success-rate comparison.</p>
-            </article>
-
-            <article class="result-panel" id="result-probe" role="tabpanel" aria-labelledby="result-tab-probe" data-result-panel="probe" hidden>
-              <div class="result-summary">
-                <div class="result-big">
-                  <span>Heterogeneous pretraining</span>
-                  <strong>78.72<small>%</small></strong>
-                  <p>Four-phase BA4 before Put Bottle adaptation</p>
-                </div>
-                <div class="result-delta">
-                  <span>O6-only pretraining</span>
-                  <strong>74.66%</strong>
-                  <p>Before target-task adaptation</p>
-                </div>
-                <div class="legend">
-                  <span><i class="legend-base"></i>O6-only</span>
-                  <span><i class="legend-caft"></i>O6 + G20</span>
-                </div>
-              </div>
-
-              <div class="probe-layout">
-                <div class="task-chart" role="group" aria-label="Linear probe balanced accuracy before and after adaptation">
-                  <div class="task-row"><span class="task-name">Before 1k</span><div class="bar-pair"><div class="bar-line" style="--value: 74.66"><span>74.66</span><i></i></div><div class="bar-line caft" style="--value: 78.72"><span>78.72</span><i></i></div></div></div>
-                  <div class="task-row"><span class="task-name">After 1k</span><div class="bar-pair"><div class="bar-line" style="--value: 73.09"><span>73.09</span><i></i></div><div class="bar-line caft" style="--value: 76.19"><span>76.19</span><i></i></div></div></div>
-                </div>
-                <div class="calibration-cards">
-                  <article><span>G20 held-out MAE</span><strong>0.053 / 0.071 / 0.254 N</strong><small>Fx / Fy / Fz against SDK wrench_raw</small></article>
-                  <article><span>Random initialization</span><strong>72.40%</strong><small>BA4 after 1k target-task steps</small></article>
-                  <article><span>O6 + G20 after 1k</span><strong>76.19%</strong><small>Highest post-adaptation probe score</small></article>
-                </div>
-              </div>
-              <p class="result-note">The G20 reference is the SDK force output, not an independent force sensor; calibration results measure internal consistency rather than absolute metrological accuracy.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section class="section" id="citation">
         <div class="container citation-layout">
           <div class="citation-copy">
@@ -467,9 +414,9 @@
               <h2>Cite this work</h2>
             </div>
             <div class="resource-list">
-              <a href="https://github.com/yangyan010119/CAFT" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/linkerbot-org/CAFT" target="_blank" rel="noopener noreferrer">
                 <span>Project repository</span>
-                <strong>github.com/yangyan010119/CAFT ↗</strong>
+                <strong>github.com/linkerbot-org/CAFT ↗</strong>
               </a>
               <a href="https://linkerbot.cn" target="_blank" rel="noopener noreferrer">
                 <span>Affiliation</span>
@@ -489,7 +436,7 @@
   author  = {Yang, Yan and Wei, Tongyu and Zhang, Siyuan
              and Xing, Xuetao and Xia, Huaxia},
   year    = {2026},
-  howpublished = {\url{https://github.com/yangyan010119/CAFT}}
+  howpublished = {\url{https://linkerbot-org.github.io/CAFT/}}
 }</code></pre>
           </div>
         </div>
