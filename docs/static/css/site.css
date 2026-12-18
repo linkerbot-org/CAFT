@@ -1733,7 +1733,18 @@ sup {
   cursor: zoom-in;
 }
 
-.architecture-figure img,
+.architecture-figure button {
+  padding: 10px;
+  border-color: rgba(20, 44, 54, 0.28);
+  background: #10151b;
+  box-shadow: 0 22px 52px rgba(12, 39, 49, 0.16);
+}
+
+.architecture-figure img {
+  width: 100%;
+  border-radius: 16px;
+}
+
 .probing-figure img {
   width: 100%;
   border-radius: 12px;

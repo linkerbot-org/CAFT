@@ -21,8 +21,8 @@
     <link rel="canonical" href="https://linkerbot-org.github.io/CAFT/">
     <title>CAFT | Unified Tactile Encoding with Contact-Anchored Force over Time</title>
     <link rel="preload" as="image" href="static/media/caft-intro-poster.webp">
-    <link rel="stylesheet" href="static/css/site.css?v=20261218-1">
-    <script src="static/js/site.js?v=20261218-1" defer></script>
+    <link rel="stylesheet" href="static/css/site.css?v=20261218-2">
+    <script src="static/js/site.js?v=20261218-2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -49,8 +49,8 @@
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
           <a href="#project-video">Video</a>
           <a href="#overview">Overview</a>
-          <a href="#tasks">Tasks</a>
           <a href="#method">Method</a>
+          <a href="#tasks">Tasks</a>
           <a href="#citation">BibTeX</a>
           <a class="nav-github" href="https://github.com/linkerbot-org/CAFT" target="_blank" rel="noopener noreferrer">
             GitHub <span aria-hidden="true">↗</span>
@@ -170,6 +170,56 @@
                 <h3>Cross-policy transfer</h3>
                 <p>The same tokens support FTP-1 and ACT across six UniVTAC tasks and physical O6 trials.</p>
               </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="method">
+        <div class="container">
+          <div class="section-heading">
+            <h2>From calibrated contact forces to policy tokens</h2>
+            <p>
+              Only calibration and pretraining reconstruction decoders are sensor-specific. The encoding weights
+              between the force interface and the tactile tokens are shared.
+            </p>
+          </div>
+
+          <figure class="architecture-figure">
+            <button class="zoomable" type="button" data-zoom-src="static/images/architecture.webp?v=2" data-zoom-caption="CAFT architecture: raw tactile inputs are converted into contact-anchored 3D force matrices, encoded with a shared temporal encoder, and passed to FTP-1 or ACT policies as tactile tokens.">
+              <img src="static/images/architecture.webp?v=2" width="1920" height="840" alt="CAFT architecture diagram: tactile inputs, contact-anchored force, shared encoder, and policy tokens" loading="lazy">
+              <span class="zoom-hint">Click to enlarge</span>
+            </button>
+            <figcaption>
+              <strong>CAFT architecture.</strong> Raw tactile inputs are mapped to contact-anchored 3D force matrices,
+              encoded with one sensor-agnostic temporal encoder, and passed to FTP-1 or ACT as reusable tactile tokens.
+            </figcaption>
+          </figure>
+
+          <div class="method-steps">
+            <article class="method-step">
+              <span class="step-number">01</span>
+              <h3>Calibrate</h3>
+              <p>Map each sensor's native observation to physical force components, with unsupported components masked.</p>
+              <code>O<sub>t,r</sub> → calibrated force</code>
+            </article>
+            <article class="method-step">
+              <span class="step-number">02</span>
+              <h3>Anchor spatially</h3>
+              <p>Attach a hand-frame 3D position and a component mask to every force measurement.</p>
+              <code>force + p<sub>i</sub><sup>H</sup> + mask</code>
+            </article>
+            <article class="method-step">
+              <span class="step-number">03</span>
+              <h3>Encode history</h3>
+              <p>Fourier features feed a shared spatial CNN, followed by a causal Transformer over contact history.</p>
+              <code>nine-frame causal window</code>
+            </article>
+            <article class="method-step">
+              <span class="step-number">04</span>
+              <h3>Integrate</h3>
+              <p>Chronological region tokens enter the downstream policy while the encoder remains a reusable tactile module.</p>
+              <code>tokens → FTP-1 / ACT</code>
             </article>
           </div>
         </div>
@@ -356,57 +406,6 @@
         </div>
       </section>
 
-      <section class="section" id="method">
-        <div class="container">
-          <div class="section-heading">
-            <h2>From calibrated contact forces to policy tokens</h2>
-            <p>
-              Only calibration and pretraining reconstruction decoders are sensor-specific. The encoding weights
-              between the force interface and the tactile tokens are shared.
-            </p>
-          </div>
-
-          <figure class="architecture-figure">
-            <button class="zoomable" type="button" data-zoom-src="static/images/architecture.webp" data-zoom-caption="CAFT architecture: force values, 3D anchors, availability masks, and history are encoded into policy-ready tokens.">
-              <img src="static/images/architecture.webp" width="2200" height="984" alt="CAFT architecture diagram" loading="lazy">
-              <span class="zoom-hint">Click to enlarge</span>
-            </button>
-            <figcaption>
-              <strong>CAFT architecture.</strong> Calibrated scalar and three-component force arrays are paired with
-              hand-frame sensing-site positions, availability masks, and observation history. A shared spatial encoder
-              and causal temporal Transformer produce tactile tokens for FTP-1 or ACT-based policies.
-            </figcaption>
-          </figure>
-
-          <div class="method-steps">
-            <article class="method-step">
-              <span class="step-number">01</span>
-              <h3>Calibrate</h3>
-              <p>Map each sensor's native observation to physical force components, with unsupported components masked.</p>
-              <code>O<sub>t,r</sub> → calibrated force</code>
-            </article>
-            <article class="method-step">
-              <span class="step-number">02</span>
-              <h3>Anchor spatially</h3>
-              <p>Attach a hand-frame 3D position and a component mask to every force measurement.</p>
-              <code>force + p<sub>i</sub><sup>H</sup> + mask</code>
-            </article>
-            <article class="method-step">
-              <span class="step-number">03</span>
-              <h3>Encode history</h3>
-              <p>Fourier features feed a shared spatial CNN, followed by a causal Transformer over contact history.</p>
-              <code>nine-frame causal window</code>
-            </article>
-            <article class="method-step">
-              <span class="step-number">04</span>
-              <h3>Integrate</h3>
-              <p>Chronological region tokens enter the downstream policy while the encoder remains a reusable tactile module.</p>
-              <code>tokens → FTP-1 / ACT</code>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section class="section" id="citation">
         <div class="container citation-layout">
           <div class="citation-copy">
@@ -457,7 +456,7 @@
       <form method="dialog" class="dialog-close-form">
         <button type="submit" aria-label="Close image">×</button>
       </form>
-      <img id="dialog-image" src="static/images/architecture.webp" alt="">
+      <img id="dialog-image" src="static/images/architecture.webp?v=2" alt="">
       <p id="dialog-caption"></p>
     </dialog>
   </body>
