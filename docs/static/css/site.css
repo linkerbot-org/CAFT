@@ -325,7 +325,7 @@ sup {
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, rgba(0, 0, 0, 0.55) 94%, transparent 100%);
 }
 
-.hero-hand video {
+.hero-hand img {
   display: block;
   width: 100%;
   height: auto;

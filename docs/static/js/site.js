@@ -12,19 +12,6 @@
   window.addEventListener("scroll", updateHeader, { passive: true });
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const heroHand = document.querySelector(".hero-hand");
-  const handVideo = heroHand?.querySelector("video");
-
-  if (heroHand) {
-    const supportsVp9 =
-      handVideo instanceof HTMLVideoElement &&
-      handVideo.canPlayType('video/webm; codecs="vp9"') !== "";
-    if (reducedMotion || !supportsVp9) {
-      heroHand.remove();
-    } else {
-      handVideo.play().catch(() => {});
-    }
-  }
 
   document.querySelectorAll("[data-loop-video]").forEach((video) => {
     if (!(video instanceof HTMLVideoElement)) return;
