@@ -21,8 +21,8 @@
     <link rel="canonical" href="https://linkerbot-org.github.io/CAFT/">
     <title>CAFT | Unified Tactile Encoding with Contact-Anchored Force over Time</title>
     <link rel="preload" as="image" href="static/media/caft-intro-poster.webp">
-    <link rel="stylesheet" href="static/css/site.css?v=20261218-4">
-    <script src="static/js/site.js?v=20261218-4" defer></script>
+    <link rel="stylesheet" href="static/css/site.css?v=20261218-5">
+    <script src="static/js/site.js?v=20261218-5" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -120,9 +120,9 @@
                 poster="static/media/caft-intro-poster.webp"
                 aria-label="CAFT project overview video with English subtitles"
               >
-                <source src="static/media/caft-intro-web.mp4" type="video/mp4">
+                <source src="static/media/caft-intro-web.mp4?v=20261218-2" type="video/mp4">
                 Your browser does not support HTML video.
-                <a href="static/media/caft-intro-web.mp4">Download the CAFT overview video.</a>
+                <a href="static/media/caft-intro-web.mp4?v=20261218-2">Download the CAFT overview video.</a>
               </video>
               <button class="video-play" type="button" data-video-play aria-label="Play the CAFT project overview video">
                 <span class="video-play-icon" aria-hidden="true"></span>
@@ -131,7 +131,7 @@
             </div>
             <figcaption class="hero-video-meta">
               <span><strong>Project overview</strong> · 29.5 s · subtitles included</span>
-              <a href="static/media/caft-intro-web.mp4" download>Download video</a>
+              <a href="static/media/caft-intro-web.mp4?v=20261218-2" download>Download video</a>
             </figcaption>
           </figure>
         </div>
@@ -168,7 +168,7 @@
               <span>03</span>
               <div>
                 <h3>Cross-policy transfer</h3>
-                <p>The same tokens support FTP-1 and ACT across six UniVTAC tasks and physical O6 trials.</p>
+                <p>The same token interface supports FTP-1 and UniVTAC-ACT* in UniVTAC, with FTP-1 further evaluated on physical O6 tasks.</p>
               </div>
             </article>
           </div>
@@ -186,13 +186,14 @@
           </div>
 
           <figure class="architecture-figure">
-            <button class="zoomable" type="button" data-zoom-src="static/images/architecture.webp?v=2" data-zoom-caption="CAFT architecture: raw tactile inputs are converted into contact-anchored 3D force matrices, encoded with a shared temporal encoder, and passed to FTP-1 or ACT policies as tactile tokens.">
-              <img src="static/images/architecture.webp?v=2" width="1920" height="840" alt="CAFT architecture diagram: tactile inputs, contact-anchored force, shared encoder, and policy tokens" loading="lazy">
+            <button class="zoomable" type="button" data-zoom-src="static/images/architecture.webp?v=3" data-zoom-caption="CAFT architecture: raw tactile inputs are converted into contact-anchored 3D force matrices and encoded into L × R tactile tokens, where L is history length and R is the number of sensing regions. The tokens are passed to FTP-1 or UniVTAC-ACT*.">
+              <img src="static/images/architecture.webp?v=3" width="1920" height="840" alt="CAFT architecture diagram: tactile inputs, contact-anchored force, shared encoder, and policy tokens" loading="lazy">
               <span class="zoom-hint">Click to enlarge</span>
             </button>
             <figcaption>
               <strong>CAFT architecture.</strong> Raw tactile inputs are mapped to contact-anchored 3D force matrices,
-              encoded with one sensor-agnostic temporal encoder, and passed to FTP-1 or ACT as reusable tactile tokens.
+              encoded with one sensor-agnostic temporal encoder into L × R tactile tokens, and passed to FTP-1 or
+              UniVTAC-ACT* as reusable tactile tokens. L denotes history length and R denotes sensing regions.
             </figcaption>
           </figure>
 
@@ -219,7 +220,7 @@
               <span class="step-number">04</span>
               <h3>Integrate</h3>
               <p>Chronological region tokens enter the downstream policy while the encoder remains a reusable tactile module.</p>
-              <code>tokens → FTP-1 / ACT</code>
+              <code>tokens → FTP-1 / UniVTAC-ACT*</code>
             </article>
           </div>
         </div>
@@ -252,7 +253,7 @@
               <figcaption class="task-video-meta">
                 <div>
                   <h3>Lift Can</h3>
-                  <p>Third-person UniVTAC rollout with tactile force history.</p>
+                  <p>CAFT policy rollout in the UniVTAC simulator.</p>
                 </div>
                 <span class="task-video-source">UniVTAC</span>
               </figcaption>
@@ -314,8 +315,8 @@
               <div class="gain-row">
                 <div class="gain-row-top">
                   <div>
-                    <strong>CAFT + ACT</strong>
-                    <span>ACT baseline: 47.83%</span>
+                    <strong>CAFT + UniVTAC-ACT*</strong>
+                    <span>UniVTAC-ACT* baseline: 47.83%</span>
                   </div>
                   <div class="gain-value">
                     <span data-gain-number data-from="47.83" data-to="60.00" data-decimals="2">60.00</span><small>%</small>
@@ -326,12 +327,12 @@
                   <i class="gain-caft orange" data-gain-bar data-from="47.83" data-to="60.00" style="--target: 60.00%"></i>
                 </div>
                 <div class="gain-row-foot">
-                  <span>UniVTAC-ACT</span>
+                  <span>UniVTAC-ACT*</span>
                   <b class="orange-text">+12.17 pp</b>
                 </div>
               </div>
 
-              <p class="gain-note">100 paired-seed episodes per task-policy pair.</p>
+              <p class="gain-note">100 evaluation episodes per task-policy pair with paired seeds.</p>
             </article>
 
             <article class="gain-card" data-gain-card>
@@ -456,7 +457,7 @@
       <form method="dialog" class="dialog-close-form">
         <button type="submit" aria-label="Close image">×</button>
       </form>
-      <img id="dialog-image" src="static/images/architecture.webp?v=2" alt="">
+      <img id="dialog-image" src="static/images/architecture.webp?v=3" alt="">
       <p id="dialog-caption"></p>
     </dialog>
   </body>
