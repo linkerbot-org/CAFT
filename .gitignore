@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+
+# Generated datasets, checkpoints, and run outputs
+/data/
+/datasets/
+/checkpoints/
+/runs/
+/outputs/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.log
+/wandb/
+
+# Keep tiny release configuration files
+!configs/**/*.json
+!configs/**/*.yaml
+!configs/**/*.yml

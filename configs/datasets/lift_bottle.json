@@ -1,0 +1,11 @@
+{
+  "datasets": [
+    {
+      "name": "UniVTACLiftBottlePaired",
+      "path": "lift_bottle/zarr_force",
+      "enabled": true,
+      "use_trajectory_ratio": 1.0
+    }
+  ],
+  "default_use_trajectory_ratio": 1.0
+}

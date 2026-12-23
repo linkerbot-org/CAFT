@@ -1,0 +1,31 @@
+{
+  "architecture": {
+    "tactile_expert_variant": "gemma_small",
+    "state_input_mode": "adarms",
+    "fourier_dim": 8,
+    "cnn_num_layers": 3,
+    "matrix_encoder_type": "fourier_cnn_shared4x4_temporal_transformer",
+    "matrix_encoder_history": 9,
+    "matrix_coordinate_concat": true,
+    "matrix_coordinate_encoding": "fourier",
+    "matrix_coordinate_length_scale_m": 0.01,
+    "matrix_coordinate_max_frequency": 4.0,
+    "matrix_coordinate_center": null,
+    "matrix_coordinate_mask_channel": false,
+    "matrix_token_address_encoding": false,
+    "matrix_token_address_scale": 0.1,
+    "matrix_token_address_max_frequency": 32.0,
+    "tactile_component_identity_embedding": true,
+    "tactile_down_sample_steps": [3, 7, 11, 15, 19, 23, 27, 31]
+  },
+  "normalization": {
+    "pretrain_mean": [
+      [-0.013963642530143261, 0.008327396586537361, -1.7563458681106567],
+      [0.02045745588839054, -0.003526090644299984, -1.7627670764923096]
+    ],
+    "pretrain_scale": [
+      [0.21685798466205597, 0.23018185794353485, 2.0623953342437744],
+      [0.2198488414287567, 0.22954422235488892, 2.0781145095825195]
+    ]
+  }
+}

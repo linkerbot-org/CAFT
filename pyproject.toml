@@ -1,0 +1,70 @@
+[project]
+name = "caft"
+version = "0.1.0"
+description = "CAFT: Unified Tactile Encoding with Contact-Anchored Force over Time"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { file = "LICENSE" }
+dependencies = [
+    "filelock>=3.16.1",
+    "fsspec>=2024.6.0",
+    "gcsfs>=2024.6.0",
+    "huggingface_hub>=0.30.0",
+    "imagecodecs>=2024.1.1",
+    "matplotlib>=3.10.0",
+    "numcodecs",
+    "numpy>=1.22.4,<2.0.0",
+    "opencv-python>=4.10.0.84",
+    "pillow>=11.0.0",
+    "safetensors>=0.5.3",
+    "scipy",
+    "sentencepiece>=0.2.0",
+    "timm",
+    "torch==2.7.1",
+    "tqdm",
+    "tqdm-loggable>=0.2",
+    "transformers==4.53.2",
+    "tyro>=0.9.5",
+    "wandb>=0.19.1",
+    "zarr==3.1.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/linkerbot-org/CAFT"
+Paper = "https://arxiv.org/abs/2612.36765"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+    "ruff>=0.8.6",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [
+    "src/openpi/imagecodecs_numcodecs.py",
+    "src/openpi/models_pytorch/transformers_replace",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]
+"src/openpi/policies/ftp1_inference_wrapper.py" = ["E402"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["T201"]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+force-sort-within-sections = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/caft", "src/openpi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

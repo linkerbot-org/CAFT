@@ -1,0 +1,11 @@
+{
+  "datasets": [
+    {
+      "name": "UniVTACPutBottleInShelfForceV2",
+      "path": "put_bottle_in_shelf/zarr_force",
+      "enabled": true,
+      "use_trajectory_ratio": 1.0
+    }
+  ],
+  "default_use_trajectory_ratio": 1.0
+}
