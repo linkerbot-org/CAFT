@@ -175,7 +175,19 @@ tests/          Configuration checks
 
 ## Citing
 
-Please cite the CAFT paper when using this code or these checkpoints.
+If you use CAFT in your research, please cite our [arXiv paper](https://arxiv.org/abs/2612.36765):
+
+```bibtex
+@misc{yang2026caft,
+  title         = {{CAFT}: Unified Tactile Encoding with Contact-Anchored Force over Time},
+  author        = {Yang, Yan and Wei, Tongyu and Zhang, Siyuan and Xing, Xuetao and Xia, Huaxia},
+  year          = {2026},
+  eprint        = {2612.36765},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.36765}
+}
+```
 
 ## License
 
