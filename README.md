@@ -148,7 +148,8 @@ before running the model.
 ## UniVTAC evaluation
 
 Use `scripts/eval_univtac.py` from the UniVTAC/Isaac Lab/TacEx environment to
-run closed-loop simulation rollouts:
+run closed-loop simulation rollouts with the same Isaac Lab and UIPC build used
+for the training force data:
 
 ```bash
 python scripts/eval_univtac.py \

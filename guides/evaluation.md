@@ -5,6 +5,12 @@ by UniVTAC and the same nine-frame force history used during CAFT training.
 Run it with the Python environment in which UniVTAC/Isaac Sim is installed,
 while exposing the CAFT checkout on `PYTHONPATH`:
 
+Use the same Isaac Lab and UIPC build that generated the training force data.
+If your environment uses a patched UIPC backend, prepend its binary directory
+to `PYTHONPATH` and point `ISAACLAB_PATH` to the matching Isaac Lab
+installation. Different UIPC backends can change contact forces and success
+rates even for the same checkpoint.
+
 ```bash
 export OMNI_KIT_ACCEPT_EULA=YES
 export PYTHONPATH="$PWD:$PWD/src:/path/to/UniVTAC:/path/to/UniVTAC/scripts${PYTHONPATH:+:$PYTHONPATH}"

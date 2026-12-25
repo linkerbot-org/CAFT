@@ -106,6 +106,23 @@ def _enable_reference_attachments() -> None:
     UipcIsaacAttachments.compute_attachment_data = staticmethod(reference_attachment)
 
 
+def _evaluation_environment() -> dict[str, str | None]:
+    """Record the UIPC and Isaac Lab installations used by this evaluation."""
+    import isaaclab
+    import pyuipc
+
+    pyuipc_file = getattr(pyuipc, "__file__", None)
+    isaaclab_file = getattr(isaaclab, "__file__", None)
+    pyuipc_path = Path(pyuipc_file).resolve() if pyuipc_file else None
+    isaaclab_path = Path(isaaclab_file).resolve() if isaaclab_file else None
+    return {
+        "pyuipc": str(pyuipc_path) if pyuipc_path else None,
+        "uipc_backend_dir": str(pyuipc_path.parent) if pyuipc_path else None,
+        "isaaclab": str(isaaclab_path) if isaaclab_path else None,
+        "isaaclab_env": os.environ.get("ISAACLAB_PATH"),
+    }
+
+
 def _build_policy_class(base):
     class CAFTUniVTACPolicy(base.FTP1ChunkPolicy):
         """FTP-1 chunk policy with CAFT FEM-force history inputs."""
@@ -270,6 +287,8 @@ def main() -> None:
 
         task = task_module.Task(env_cfg, mode="eval")
         task.sim._disable_app_control_on_stop_handle = True
+        evaluation_environment = _evaluation_environment()
+        print(f"[CAFT/UniVTAC] environment={json.dumps(evaluation_environment)}", flush=True)
         policy_cls = _build_policy_class(base)
         policy = policy_cls(
             checkpoint_dir=str(checkpoint),
@@ -320,6 +339,7 @@ def main() -> None:
             "success": successes,
             "total": len(episodes),
             "success_rate": successes / len(episodes),
+            "environment": evaluation_environment,
             "physics_steps_per_action": args.physics_steps_per_action,
             "tactile_history": {
                 "shape": [9, 2, 9, 8, 3],
