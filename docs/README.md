@@ -39,6 +39,7 @@ Additional media:
 
 - `task-sim-lift-can.mp4`: simulation task loop
 - `task-real-pour-water.mp4`: physical O6 task loop
+- `task-real-blind-grasp.mp4`: physical O6 blind-grasp task loop
 - `hand-corner-mac-alpha.webp`: animated transparent hand loop compatible with
   Safari, Chrome, and Firefox for the top-left
   of the hero section, derived from the official

@@ -21,7 +21,7 @@
     <link rel="canonical" href="https://linkerbot-org.github.io/CAFT/">
     <title>CAFT | Unified Tactile Encoding with Contact-Anchored Force over Time</title>
     <link rel="preload" as="image" href="static/media/caft-intro-poster.webp">
-    <link rel="stylesheet" href="static/css/site.css?v=20261218-6">
+    <link rel="stylesheet" href="static/css/site.css?v=20261225-1">
     <script src="static/js/site.js?v=20261218-6" defer></script>
   </head>
   <body>
@@ -244,176 +244,167 @@
             <p>UniVTAC simulation and physical O6 rollouts, paired directly with their measured success improvements.</p>
           </div>
 
-          <div class="task-video-grid">
-            <figure class="task-video-card">
-              <div class="task-video-frame">
-                <video
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  poster="static/media/task-sim-lift-can-poster.webp"
-                  data-loop-video
-                  aria-label="Simulation Lift Can task with the CAFT policy"
-                >
-                  <source src="static/media/task-sim-lift-can.mp4" type="video/mp4">
-                </video>
-                <span class="task-video-badge">Simulation</span>
-              </div>
-              <figcaption class="task-video-meta">
-                <div>
-                  <h3>Lift Can</h3>
-                  <p>CAFT policy rollout in the UniVTAC simulator.</p>
-                </div>
-                <span class="task-video-source">UniVTAC</span>
-              </figcaption>
-            </figure>
-
-            <figure class="task-video-card">
-              <div class="task-video-frame">
-                <video
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  poster="static/media/task-real-pour-water-poster.webp"
-                  data-loop-video
-                  aria-label="Real-world Pour Water task with the LinkerBot O6 hand"
-                >
-                  <source src="static/media/task-real-pour-water.mp4" type="video/mp4">
-                </video>
-                <span class="task-video-badge">Real-world</span>
-              </div>
-              <figcaption class="task-video-meta">
-                <div>
-                  <h3>Pour Water</h3>
-                  <p>Physical O6 rollout with head-mounted vision and tactile input.</p>
-                </div>
-                <span class="task-video-source">LinkerBot O6</span>
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="gain-grid">
-            <article class="gain-card" data-gain-card>
-              <div class="gain-card-head">
-                <span>Simulation · UniVTAC</span>
-                <h3>Mean success across six tasks</h3>
+          <div class="task-showcase-list">
+            <div class="task-showcase-row is-simulation">
+              <div class="task-video-grid single">
+                <figure class="task-video-card">
+                  <div class="task-video-frame">
+                    <video
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="static/media/task-sim-lift-can-poster.webp"
+                      data-loop-video
+                      aria-label="Simulation Lift Can task with the CAFT policy"
+                    >
+                      <source src="static/media/task-sim-lift-can.mp4" type="video/mp4">
+                    </video>
+                    <span class="task-video-badge">Simulation</span>
+                  </div>
+                  <figcaption class="task-video-meta">
+                    <div>
+                      <h3>Lift Can</h3>
+                      <p>CAFT policy rollout in the UniVTAC simulator.</p>
+                    </div>
+                    <span class="task-video-source">UniVTAC</span>
+                  </figcaption>
+                </figure>
               </div>
 
-              <div class="gain-row">
-                <div class="gain-row-top">
-                  <div>
-                    <strong>CAFT + FTP-1</strong>
-                    <span>FTP-1 baseline: 66.67%</span>
+              <article class="gain-card" data-gain-card>
+                <div class="gain-card-head">
+                  <span>Simulation · UniVTAC</span>
+                  <h3>Mean success across six tasks</h3>
+                </div>
+
+                <div class="gain-row">
+                  <div class="gain-row-top">
+                    <div>
+                      <strong>CAFT + FTP-1</strong>
+                      <span>FTP-1 baseline: 66.67%</span>
+                    </div>
+                    <div class="gain-value">
+                      <span data-gain-number data-from="66.67" data-to="95.33" data-decimals="2">95.33</span><small>%</small>
+                    </div>
                   </div>
-                  <div class="gain-value">
-                    <span data-gain-number data-from="66.67" data-to="95.33" data-decimals="2">95.33</span><small>%</small>
+                  <div class="gain-bars">
+                    <i class="gain-base" style="--value: 66.67%"></i>
+                    <i class="gain-caft" data-gain-bar data-from="66.67" data-to="95.33" style="--target: 95.33%"></i>
+                  </div>
+                  <div class="gain-row-foot">
+                    <span>FTP-1</span>
+                    <b>+28.67 pp</b>
                   </div>
                 </div>
-                <div class="gain-bars">
-                  <i class="gain-base" style="--value: 66.67%"></i>
-                  <i class="gain-caft" data-gain-bar data-from="66.67" data-to="95.33" style="--target: 95.33%"></i>
+
+                <div class="gain-row">
+                  <div class="gain-row-top">
+                    <div>
+                      <strong>CAFT + UniVTAC-ACT*</strong>
+                      <span>UniVTAC-ACT* baseline: 47.83%</span>
+                    </div>
+                    <div class="gain-value">
+                      <span data-gain-number data-from="47.83" data-to="60.00" data-decimals="2">60.00</span><small>%</small>
+                    </div>
+                  </div>
+                  <div class="gain-bars">
+                    <i class="gain-base" style="--value: 47.83%"></i>
+                    <i class="gain-caft orange" data-gain-bar data-from="47.83" data-to="60.00" style="--target: 60.00%"></i>
+                  </div>
+                  <div class="gain-row-foot">
+                    <span>UniVTAC-ACT*</span>
+                    <b class="orange-text">+12.17 pp</b>
+                  </div>
                 </div>
-                <div class="gain-row-foot">
-                  <span>FTP-1</span>
-                  <b>+28.67 pp</b>
-                </div>
+
+                <p class="gain-note">100 evaluation episodes per task-policy pair with paired seeds.</p>
+              </article>
+            </div>
+
+            <div class="task-showcase-row is-real">
+              <div class="task-video-grid">
+                <figure class="task-video-card">
+                  <div class="task-video-frame">
+                    <video
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="static/media/task-real-pour-water-poster.webp"
+                      data-loop-video
+                      aria-label="Real-world Pour Water task with the LinkerBot O6 hand"
+                    >
+                      <source src="static/media/task-real-pour-water.mp4" type="video/mp4">
+                    </video>
+                    <span class="task-video-badge">Real-world</span>
+                  </div>
+                  <figcaption class="task-video-meta">
+                    <div>
+                      <h3>Pour Water</h3>
+                      <p>Physical O6 rollout with visual and tactile input.</p>
+                    </div>
+                    <span class="task-video-source">LinkerBot O6</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="task-video-card">
+                  <div class="task-video-frame">
+                    <video
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="static/media/task-real-blind-grasp-poster.webp"
+                      data-loop-video
+                      aria-label="Real-world Blind Grasp task with the LinkerBot O6 hand"
+                    >
+                      <source src="static/media/task-real-blind-grasp.mp4" type="video/mp4">
+                    </video>
+                    <span class="task-video-badge">Real-world</span>
+                  </div>
+                  <figcaption class="task-video-meta">
+                    <div>
+                      <h3>Blind Grasp</h3>
+                      <p>Physical O6 blind grasp driven by tactile feedback.</p>
+                    </div>
+                    <span class="task-video-source">LinkerBot O6</span>
+                  </figcaption>
+                </figure>
               </div>
 
-              <div class="gain-row">
-                <div class="gain-row-top">
-                  <div>
-                    <strong>CAFT + UniVTAC-ACT*</strong>
-                    <span>UniVTAC-ACT* baseline: 47.83%</span>
-                  </div>
-                  <div class="gain-value">
-                    <span data-gain-number data-from="47.83" data-to="60.00" data-decimals="2">60.00</span><small>%</small>
-                  </div>
+              <article class="gain-card" data-gain-card>
+                <div class="gain-card-head">
+                  <span>Real-world · O6</span>
+                  <h3>Mean success across physical tasks</h3>
                 </div>
-                <div class="gain-bars">
-                  <i class="gain-base" style="--value: 47.83%"></i>
-                  <i class="gain-caft orange" data-gain-bar data-from="47.83" data-to="60.00" style="--target: 60.00%"></i>
-                </div>
-                <div class="gain-row-foot">
-                  <span>UniVTAC-ACT*</span>
-                  <b class="orange-text">+12.17 pp</b>
-                </div>
-              </div>
 
-              <p class="gain-note">100 evaluation episodes per task-policy pair with paired seeds.</p>
-            </article>
+                <div class="gain-row">
+                  <div class="gain-row-top">
+                    <div>
+                      <strong>CAFT + FTP-1</strong>
+                      <span>FTP-1 baseline: 38.33%</span>
+                    </div>
+                    <div class="gain-value">
+                      <span data-gain-number data-from="38.33" data-to="53.33" data-decimals="2">53.33</span><small>%</small>
+                    </div>
+                  </div>
+                  <div class="gain-bars">
+                    <i class="gain-base" style="--value: 38.33%"></i>
+                    <i class="gain-caft" data-gain-bar data-from="38.33" data-to="53.33" style="--target: 53.33%"></i>
+                  </div>
+                  <div class="gain-row-foot">
+                    <span>23 / 60 → 32 / 60</span>
+                    <b>+15.00 pp</b>
+                  </div>
+                </div>
 
-            <article class="gain-card" data-gain-card>
-              <div class="gain-card-head">
-                <span>Real-world · O6</span>
-                <h3>Physical manipulation gains</h3>
-              </div>
-
-              <div class="gain-row">
-                <div class="gain-row-top">
-                  <div>
-                    <strong>Aggregate O6</strong>
-                    <span>FTP-1 baseline: 38.33%</span>
-                  </div>
-                  <div class="gain-value">
-                    <span data-gain-number data-from="38.33" data-to="53.33" data-decimals="2">53.33</span><small>%</small>
-                  </div>
-                </div>
-                <div class="gain-bars">
-                  <i class="gain-base" style="--value: 38.33%"></i>
-                  <i class="gain-caft" data-gain-bar data-from="38.33" data-to="53.33" style="--target: 53.33%"></i>
-                </div>
-                <div class="gain-row-foot">
-                  <span>23 / 60 → 32 / 60</span>
-                  <b>+15.00 pp</b>
-                </div>
-              </div>
-
-              <div class="gain-row compact">
-                <div class="gain-row-top">
-                  <div>
-                    <strong>Pour Water</strong>
-                    <span>FTP-1 baseline: 40%</span>
-                  </div>
-                  <div class="gain-value">
-                    <span data-gain-number data-from="40" data-to="50" data-decimals="0">50</span><small>%</small>
-                  </div>
-                </div>
-                <div class="gain-bars">
-                  <i class="gain-base" style="--value: 40%"></i>
-                  <i class="gain-caft" data-gain-bar data-from="40" data-to="50" style="--target: 50%"></i>
-                </div>
-                <div class="gain-row-foot">
-                  <span>8 / 20 → 10 / 20</span>
-                  <b>+10 pp</b>
-                </div>
-              </div>
-
-              <div class="gain-row compact">
-                <div class="gain-row-top">
-                  <div>
-                    <strong>Lift Bottle</strong>
-                    <span>FTP-1 baseline: 5%</span>
-                  </div>
-                  <div class="gain-value">
-                    <span data-gain-number data-from="5" data-to="40" data-decimals="0">40</span><small>%</small>
-                  </div>
-                </div>
-                <div class="gain-bars">
-                  <i class="gain-base" style="--value: 5%"></i>
-                  <i class="gain-caft" data-gain-bar data-from="5" data-to="40" style="--target: 40%"></i>
-                </div>
-                <div class="gain-row-foot">
-                  <span>1 / 20 → 8 / 20</span>
-                  <b>+35 pp</b>
-                </div>
-              </div>
-
-              <p class="gain-note">20 physical trials per task-policy pair. Blind Grasp is shown as a qualitative compatibility check.</p>
-            </article>
+                <p class="gain-note">20 physical trials per task-policy pair.</p>
+              </article>
+            </div>
           </div>
         </div>
       </section>
