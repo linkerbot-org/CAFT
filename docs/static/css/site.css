@@ -1015,7 +1015,7 @@ sup {
 }
 
 .task-showcase-row.is-simulation {
-  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
 }
 
 .task-showcase-row.is-real {
@@ -1029,8 +1029,21 @@ sup {
   gap: 20px;
 }
 
-.task-video-grid.single {
-  grid-template-columns: minmax(0, 1fr);
+.task-video-grid.sim-six {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.task-video-grid.sim-six .task-video-meta {
+  justify-content: flex-start;
+  padding: 14px 16px 16px;
+}
+
+.task-video-grid.sim-six .task-video-meta h3 {
+  font-size: 1rem;
+}
+
+.task-video-grid.sim-six .task-video-meta p {
+  font-size: 0.77rem;
 }
 
 .task-video-card {
@@ -1217,7 +1230,7 @@ sup {
 
 .gain-caft {
   bottom: 0;
-  width: var(--target);
+  width: var(--start, var(--target));
   height: 11px;
   background: linear-gradient(90deg, var(--teal-600), var(--teal-500));
   transition: width 1.15s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -2527,6 +2540,15 @@ figcaption strong {
 
   .hero-video-frame {
     border-radius: 14px;
+  }
+
+  .task-video-grid.sim-six {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .task-video-grid.sim-six .task-video-meta {
+    padding: 12px;
   }
 
   .hero-video-meta {

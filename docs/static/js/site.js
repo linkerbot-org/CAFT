@@ -89,6 +89,7 @@
       number.textContent = Number(number.dataset.from).toFixed(Number(number.dataset.decimals || 0));
     });
     card.querySelectorAll("[data-gain-bar]").forEach((bar) => {
+      bar.style.transition = "none";
       bar.style.width = `${Number(bar.dataset.from)}%`;
     });
   };
@@ -96,11 +97,13 @@
   const animateGainCard = (card) => {
     const numbers = [...card.querySelectorAll("[data-gain-number]")];
     const bars = [...card.querySelectorAll("[data-gain-bar]")];
+    void card.offsetWidth;
     bars.forEach((bar) => {
+      bar.style.transition = "";
       bar.style.width = `${Number(bar.dataset.to)}%`;
     });
 
-    const duration = 1100;
+    const duration = 1150;
     let startTime = 0;
     const tick = (now) => {
       if (!startTime) startTime = now;

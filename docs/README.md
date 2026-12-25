@@ -37,7 +37,7 @@ the hero section.
 
 Additional media:
 
-- `task-sim-lift-can.mp4`: simulation task loop
+- `task-sim-*.mp4`: six UniVTAC simulation task loops
 - `task-real-pour-water.mp4`: physical O6 task loop
 - `task-real-blind-grasp.mp4`: physical O6 blind-grasp task loop
 - `hand-corner-mac-alpha.webp`: animated transparent hand loop compatible with

@@ -21,8 +21,8 @@
     <link rel="canonical" href="https://linkerbot-org.github.io/CAFT/">
     <title>CAFT | Unified Tactile Encoding with Contact-Anchored Force over Time</title>
     <link rel="preload" as="image" href="static/media/caft-intro-poster.webp">
-    <link rel="stylesheet" href="static/css/site.css?v=20261225-1">
-    <script src="static/js/site.js?v=20261218-6" defer></script>
+    <link rel="stylesheet" href="static/css/site.css?v=20261225-2">
+    <script src="static/js/site.js?v=20261225-2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -246,7 +246,55 @@
 
           <div class="task-showcase-list">
             <div class="task-showcase-row is-simulation">
-              <div class="task-video-grid single">
+              <div class="task-video-grid sim-six">
+                <figure class="task-video-card">
+                  <div class="task-video-frame">
+                    <video
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="static/media/task-sim-lift-bottle-poster.webp"
+                      data-loop-video
+                      aria-label="Simulation Lift Bottle task with the CAFT policy"
+                    >
+                      <source src="static/media/task-sim-lift-bottle.mp4" type="video/mp4">
+                    </video>
+                    <span class="task-video-badge">Simulation</span>
+                  </div>
+                  <figcaption class="task-video-meta">
+                    <div>
+                      <h3>Lift Bottle</h3>
+                      <p>CAFT policy rollout in UniVTAC.</p>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <figure class="task-video-card">
+                  <div class="task-video-frame">
+                    <video
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="static/media/task-sim-pull-out-key-poster.webp"
+                      data-loop-video
+                      aria-label="Simulation Pull-out Key task with the CAFT policy"
+                    >
+                      <source src="static/media/task-sim-pull-out-key.mp4" type="video/mp4">
+                    </video>
+                    <span class="task-video-badge">Simulation</span>
+                  </div>
+                  <figcaption class="task-video-meta">
+                    <div>
+                      <h3>Pull-out Key</h3>
+                      <p>CAFT policy rollout in UniVTAC.</p>
+                    </div>
+                  </figcaption>
+                </figure>
+
                 <figure class="task-video-card">
                   <div class="task-video-frame">
                     <video
@@ -266,9 +314,80 @@
                   <figcaption class="task-video-meta">
                     <div>
                       <h3>Lift Can</h3>
-                      <p>CAFT policy rollout in the UniVTAC simulator.</p>
+                      <p>CAFT policy rollout in UniVTAC.</p>
                     </div>
-                    <span class="task-video-source">UniVTAC</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="task-video-card">
+                  <div class="task-video-frame">
+                    <video
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="static/media/task-sim-put-bottle-poster.webp"
+                      data-loop-video
+                      aria-label="Simulation Put Bottle task with the CAFT policy"
+                    >
+                      <source src="static/media/task-sim-put-bottle.mp4" type="video/mp4">
+                    </video>
+                    <span class="task-video-badge">Simulation</span>
+                  </div>
+                  <figcaption class="task-video-meta">
+                    <div>
+                      <h3>Put Bottle</h3>
+                      <p>CAFT policy rollout in UniVTAC.</p>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <figure class="task-video-card">
+                  <div class="task-video-frame">
+                    <video
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="static/media/task-sim-insert-hole-poster.webp"
+                      data-loop-video
+                      aria-label="Simulation Insert Hole task with the CAFT policy"
+                    >
+                      <source src="static/media/task-sim-insert-hole.mp4" type="video/mp4">
+                    </video>
+                    <span class="task-video-badge">Simulation</span>
+                  </div>
+                  <figcaption class="task-video-meta">
+                    <div>
+                      <h3>Insert Hole</h3>
+                      <p>CAFT policy rollout in UniVTAC.</p>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <figure class="task-video-card">
+                  <div class="task-video-frame">
+                    <video
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster="static/media/task-sim-insert-tube-poster.webp"
+                      data-loop-video
+                      aria-label="Simulation Insert Tube task with the CAFT policy"
+                    >
+                      <source src="static/media/task-sim-insert-tube.mp4" type="video/mp4">
+                    </video>
+                    <span class="task-video-badge">Simulation</span>
+                  </div>
+                  <figcaption class="task-video-meta">
+                    <div>
+                      <h3>Insert Tube</h3>
+                      <p>CAFT policy rollout in UniVTAC.</p>
+                    </div>
                   </figcaption>
                 </figure>
               </div>
@@ -291,7 +410,7 @@
                   </div>
                   <div class="gain-bars">
                     <i class="gain-base" style="--value: 66.67%"></i>
-                    <i class="gain-caft" data-gain-bar data-from="66.67" data-to="95.33" style="--target: 95.33%"></i>
+                    <i class="gain-caft" data-gain-bar data-from="66.67" data-to="95.33" style="--start: 66.67%; --target: 95.33%"></i>
                   </div>
                   <div class="gain-row-foot">
                     <span>FTP-1</span>
@@ -311,7 +430,7 @@
                   </div>
                   <div class="gain-bars">
                     <i class="gain-base" style="--value: 47.83%"></i>
-                    <i class="gain-caft orange" data-gain-bar data-from="47.83" data-to="60.00" style="--target: 60.00%"></i>
+                    <i class="gain-caft orange" data-gain-bar data-from="47.83" data-to="60.00" style="--start: 47.83%; --target: 60.00%"></i>
                   </div>
                   <div class="gain-row-foot">
                     <span>UniVTAC-ACT*</span>
@@ -394,7 +513,7 @@
                   </div>
                   <div class="gain-bars">
                     <i class="gain-base" style="--value: 38.33%"></i>
-                    <i class="gain-caft" data-gain-bar data-from="38.33" data-to="53.33" style="--target: 53.33%"></i>
+                    <i class="gain-caft" data-gain-bar data-from="38.33" data-to="53.33" style="--start: 38.33%; --target: 53.33%"></i>
                   </div>
                   <div class="gain-row-foot">
                     <span>23 / 60 → 32 / 60</span>
