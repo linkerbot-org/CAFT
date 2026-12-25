@@ -1233,11 +1233,19 @@ sup {
   width: var(--start, var(--target));
   height: 11px;
   background: linear-gradient(90deg, var(--teal-600), var(--teal-500));
-  transition: width 1.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: width;
 }
 
 .gain-caft.orange {
   background: linear-gradient(90deg, #cd7f4c, var(--orange-500));
+}
+
+.gain-card.is-animating .gain-caft {
+  box-shadow: 0 0 0 4px rgba(84, 170, 165, 0.12);
+}
+
+.gain-card.is-animating .gain-caft.orange {
+  box-shadow: 0 0 0 4px rgba(227, 149, 93, 0.14);
 }
 
 .gain-row-foot {

@@ -85,42 +85,59 @@
   const gainCards = [...document.querySelectorAll("[data-gain-card]")];
 
   const resetGainCard = (card) => {
+    card.classList.remove("is-animating");
     card.querySelectorAll("[data-gain-number]").forEach((number) => {
       number.textContent = Number(number.dataset.from).toFixed(Number(number.dataset.decimals || 0));
     });
+    card.querySelectorAll("[data-gain-delta]").forEach((delta) => {
+      delta.textContent = `+${Number(delta.dataset.from).toFixed(Number(delta.dataset.decimals || 0))} pp`;
+    });
     card.querySelectorAll("[data-gain-bar]").forEach((bar) => {
-      bar.style.transition = "none";
       bar.style.width = `${Number(bar.dataset.from)}%`;
     });
   };
 
   const animateGainCard = (card) => {
     const numbers = [...card.querySelectorAll("[data-gain-number]")];
+    const deltas = [...card.querySelectorAll("[data-gain-delta]")];
     const bars = [...card.querySelectorAll("[data-gain-bar]")];
-    void card.offsetWidth;
-    bars.forEach((bar) => {
-      bar.style.transition = "";
-      bar.style.width = `${Number(bar.dataset.to)}%`;
-    });
-
-    const duration = 1150;
+    const duration = reducedMotion ? 600 : 1600;
     let startTime = 0;
+
+    card.classList.add("is-animating");
     const tick = (now) => {
       if (!startTime) startTime = now;
       const progress = Math.min(1, (now - startTime) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
+
       numbers.forEach((number) => {
         const from = Number(number.dataset.from);
         const to = Number(number.dataset.to);
         const decimals = Number(number.dataset.decimals || 0);
         number.textContent = (from + (to - from) * eased).toFixed(decimals);
       });
-      if (progress < 1) requestAnimationFrame(tick);
+      deltas.forEach((delta) => {
+        const from = Number(delta.dataset.from);
+        const to = Number(delta.dataset.to);
+        const decimals = Number(delta.dataset.decimals || 0);
+        delta.textContent = `+${(from + (to - from) * eased).toFixed(decimals)} pp`;
+      });
+      bars.forEach((bar) => {
+        const from = Number(bar.dataset.from);
+        const to = Number(bar.dataset.to);
+        bar.style.width = `${from + (to - from) * eased}%`;
+      });
+
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        card.classList.remove("is-animating");
+      }
     };
     requestAnimationFrame(tick);
   };
 
-  if (gainCards.length && !reducedMotion) {
+  if (gainCards.length) {
     gainCards.forEach(resetGainCard);
     if ("IntersectionObserver" in window) {
       const gainObserver = new IntersectionObserver(
@@ -131,7 +148,7 @@
             gainObserver.unobserve(entry.target);
           });
         },
-        { threshold: 0.35 }
+        { threshold: 0.45 }
       );
       gainCards.forEach((card) => gainObserver.observe(card));
     } else {
